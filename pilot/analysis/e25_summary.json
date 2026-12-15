@@ -1,0 +1,1704 @@
+{
+  "design": {
+    "draws_per_k": 3,
+    "gradient_mask_input_layout_zero_based_half_open": {
+      "LOCF_values": "[0, 34)",
+      "ft_testing_trainable_columns": "[34, 102)",
+      "hour_fraction": "[102, 103)",
+      "measurement_masks": "[34, 68)",
+      "static_features": "[103, 109)",
+      "time_since_last_measurement": "[68, 102)"
+    },
+    "k": [
+      25,
+      50,
+      100,
+      200
+    ],
+    "part1_seeds": [
+      25101,
+      25102,
+      25103,
+      25104,
+      25105
+    ],
+    "part1_unique_fits": 30,
+    "part2_fits": 336,
+    "part2_seeds": [
+      25101,
+      25102
+    ],
+    "smoke": null
+  },
+  "device": "cuda",
+  "directions": [
+    "A_to_B",
+    "B_to_A"
+  ],
+  "experiment": "E25 trust-randomised training and targeted re-learning on PhysioNet 2019 sepsis",
+  "interval_conventions": {
+    "part1": "paired patient bootstrap of target-test patients, 1000 resamples, predictions averaged over seeds",
+    "part2": "95% percentile interval across seed/draw run metrics; gap share is matched by seed"
+  },
+  "part1": {
+    "A_to_B": {
+      "mean_metrics": {
+        "gru_source_test": {
+          "AUPRC_mean_over_seeds": 0.04778170506509573,
+          "AUROC_mean_over_seeds": 0.7439184696618508,
+          "n_runs": 5
+        },
+        "gru_target_test": {
+          "AUPRC_mean_over_seeds": 0.03046022771085029,
+          "AUROC_mean_over_seeds": 0.7285113686824047,
+          "n_runs": 5
+        },
+        "notest_source_test": {
+          "AUPRC_mean_over_seeds": 0.03828260784740958,
+          "AUROC_mean_over_seeds": 0.7018345691105669,
+          "n_runs": 5
+        },
+        "notest_target_test": {
+          "AUPRC_mean_over_seeds": 0.03211590547825214,
+          "AUROC_mean_over_seeds": 0.7363673999273112,
+          "n_runs": 5
+        },
+        "target_gru_target_test": {
+          "AUPRC_mean_over_seeds": 0.046625670225994086,
+          "AUROC_mean_over_seeds": 0.7963239732853931,
+          "n_runs": 5
+        }
+      },
+      "notest_minus_source_gru": {
+        "difference": 0.006506449743874265,
+        "patient_bootstrap_ci95": [
+          -0.01893162485503159,
+          0.034036061937158475
+        ]
+      },
+      "target_gru_minus_source_gru": {
+        "gap_AUROC": 0.06244310971871836,
+        "patient_bootstrap_ci95": [
+          0.025342458434656594,
+          0.09885471766260255
+        ],
+        "source_gru_AUROC": 0.7406835167384755,
+        "target_gru_AUROC": 0.8031266264571939
+      }
+    },
+    "B_to_A": {
+      "mean_metrics": {
+        "gru_source_test": {
+          "AUPRC_mean_over_seeds": 0.046625670225994086,
+          "AUROC_mean_over_seeds": 0.7963239732853931,
+          "n_runs": 5
+        },
+        "gru_target_test": {
+          "AUPRC_mean_over_seeds": 0.023275772684141945,
+          "AUROC_mean_over_seeds": 0.6021819918643878,
+          "n_runs": 5
+        },
+        "notest_source_test": {
+          "AUPRC_mean_over_seeds": 0.03478682174445513,
+          "AUROC_mean_over_seeds": 0.7667038662233506,
+          "n_runs": 5
+        },
+        "notest_target_test": {
+          "AUPRC_mean_over_seeds": 0.024602753481658548,
+          "AUROC_mean_over_seeds": 0.6186154076136953,
+          "n_runs": 5
+        },
+        "target_gru_target_test": {
+          "AUPRC_mean_over_seeds": 0.04778170506509573,
+          "AUROC_mean_over_seeds": 0.7439184696618508,
+          "n_runs": 5
+        }
+      },
+      "notest_minus_source_gru": {
+        "difference": 0.02019052401650867,
+        "patient_bootstrap_ci95": [
+          -0.012940002442973563,
+          0.053720113988593866
+        ]
+      },
+      "target_gru_minus_source_gru": {
+        "gap_AUROC": 0.14519963337797903,
+        "patient_bootstrap_ci95": [
+          0.10790246773857992,
+          0.17983688590412514
+        ],
+        "source_gru_AUROC": 0.6052531232469819,
+        "target_gru_AUROC": 0.7504527566249609
+      }
+    }
+  },
+  "part2": {
+    "A_to_B": {
+      "k100_ft_full_k": {
+        "AUPRC_mean_over_runs": 0.03388645047318479,
+        "AUROC_mean_over_runs": 0.7479020502643854,
+        "AUROC_run_interval95": [
+          0.7226533417761282,
+          0.7678271574087621
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            -0.0032739071680973203,
+            0.03245513989049682
+          ],
+          "gain_vs_source_mean": 0.018356120823858495,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            -0.06302480309538556,
+            0.45767091262481774
+          ],
+          "share_of_gap_recovered_mean": 0.2729456196196371,
+          "target_minus_source_gap_interval95": [
+            0.05454597591426402,
+            0.07894956064915626
+          ],
+          "target_minus_source_gap_mean": 0.06674776828171014
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.7632757885634026,
+          "gain_vs_source": 0.023661871803125956,
+          "share_of_gap_recovered": 0.3904854366904166,
+          "source_gru_AUROC": 0.7396139167602767,
+          "target_gru_AUROC": 0.8002099584556434,
+          "target_minus_source_gap": 0.0605960416953667
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.036090175538246526,
+          "AUROC": 0.7632757885634026
+        },
+        "n_runs": 6
+      },
+      "k100_ft_full_lr1_k": {
+        "AUPRC_mean_over_runs": 0.03404600180683104,
+        "AUROC_mean_over_runs": 0.7469301176460569,
+        "AUROC_run_interval95": [
+          0.7202220677316549,
+          0.7644643870171443
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            -0.006608520902324597,
+            0.03766120157273452
+          ],
+          "gain_vs_source_mean": 0.01738418820552982,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            -0.12254324538467354,
+            0.47793815958588737
+          ],
+          "share_of_gap_recovered_mean": 0.25096281293023326,
+          "target_minus_source_gap_interval95": [
+            0.05454597591426402,
+            0.07894956064915626
+          ],
+          "target_minus_source_gap_mean": 0.06674776828171014
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.7743521096327717,
+          "gain_vs_source": 0.03473819287249502,
+          "share_of_gap_recovered": 0.5732749516401362,
+          "source_gru_AUROC": 0.7396139167602767,
+          "target_gru_AUROC": 0.8002099584556434,
+          "target_minus_source_gap": 0.0605960416953667
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.04122213885313003,
+          "AUROC": 0.7743521096327717
+        },
+        "n_runs": 6
+      },
+      "k100_ft_out_k": {
+        "AUPRC_mean_over_runs": 0.03125203805280657,
+        "AUROC_mean_over_runs": 0.7343387072662289,
+        "AUROC_run_interval95": [
+          0.713491999219874,
+          0.7525992340851282
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            -0.01650877263968091,
+            0.022318347214346432
+          ],
+          "gain_vs_source_mean": 0.004792777825701792,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            -0.299653114753305,
+            0.2826912148824599
+          ],
+          "share_of_gap_recovered_mean": 0.05405730048329551,
+          "target_minus_source_gap_interval95": [
+            0.05454597591426402,
+            0.07894956064915626
+          ],
+          "target_minus_source_gap_mean": 0.06674776828171014
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.7468963394792971,
+          "gain_vs_source": 0.007282422719020465,
+          "share_of_gap_recovered": 0.1201798420370632,
+          "source_gru_AUROC": 0.7396139167602767,
+          "target_gru_AUROC": 0.8002099584556434,
+          "target_minus_source_gap": 0.0605960416953667
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.03315115638348277,
+          "AUROC": 0.7468963394792971
+        },
+        "n_runs": 6
+      },
+      "k100_ft_testing_k": {
+        "AUPRC_mean_over_runs": 0.03832584534202247,
+        "AUROC_mean_over_runs": 0.7698877198469792,
+        "AUROC_run_interval95": [
+          0.7553867649204526,
+          0.7818758299270061
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            0.02894723745670874,
+            0.05389271980802039
+          ],
+          "gain_vs_source_mean": 0.040341790406452194,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            0.4812479295859287,
+            0.7319531676904095
+          ],
+          "share_of_gap_recovered_mean": 0.6040475356652123,
+          "target_minus_source_gap_interval95": [
+            0.05454597591426402,
+            0.07894956064915626
+          ],
+          "target_minus_source_gap_mean": 0.06674776828171014
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.7848910835567335,
+          "gain_vs_source": 0.04527716679645688,
+          "share_of_gap_recovered": 0.747196772754199,
+          "source_gru_AUROC": 0.7396139167602767,
+          "target_gru_AUROC": 0.8002099584556434,
+          "target_minus_source_gap": 0.0605960416953667
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.04055962408609142,
+          "AUROC": 0.7848910835567335
+        },
+        "n_runs": 6
+      },
+      "k100_ft_values_k": {
+        "AUPRC_mean_over_runs": 0.03200537840298042,
+        "AUROC_mean_over_runs": 0.72670548430044,
+        "AUROC_run_interval95": [
+          0.6973323476748121,
+          0.751969400742322
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            -0.0422731395406188,
+            0.015554168957228595
+          ],
+          "gain_vs_source_mean": -0.002840445140087078,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            -0.7725279539534865,
+            0.20406543326873644
+          ],
+          "share_of_gap_recovered_mean": -0.06946492081174692,
+          "target_minus_source_gap_interval95": [
+            0.05454597591426402,
+            0.07894956064915626
+          ],
+          "target_minus_source_gap_mean": 0.06674776828171014
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.7484880115754806,
+          "gain_vs_source": 0.008874094815203959,
+          "share_of_gap_recovered": 0.14644677386381974,
+          "source_gru_AUROC": 0.7396139167602767,
+          "target_gru_AUROC": 0.8002099584556434,
+          "target_minus_source_gap": 0.0605960416953667
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.03557170478542638,
+          "AUROC": 0.7484880115754806
+        },
+        "n_runs": 6
+      },
+      "k200_ft_full_k": {
+        "AUPRC_mean_over_runs": 0.03548550854552376,
+        "AUROC_mean_over_runs": 0.7706257267454221,
+        "AUROC_run_interval95": [
+          0.7555317194724998,
+          0.7837986293767729
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            0.021717109557424938,
+            0.05956655646260424
+          ],
+          "gain_vs_source_mean": 0.04107979730489506,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            0.3940806032247067,
+            0.7677921520299742
+          ],
+          "share_of_gap_recovered_mean": 0.6062099259695893,
+          "target_minus_source_gap_interval95": [
+            0.05454597591426402,
+            0.07894956064915626
+          ],
+          "target_minus_source_gap_mean": 0.06674776828171014
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.784462809283214,
+          "gain_vs_source": 0.044848892522937334,
+          "share_of_gap_recovered": 0.7401290788663276,
+          "source_gru_AUROC": 0.7396139167602767,
+          "target_gru_AUROC": 0.8002099584556434,
+          "target_minus_source_gap": 0.0605960416953667
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.038068705327824776,
+          "AUROC": 0.784462809283214
+        },
+        "n_runs": 6
+      },
+      "k200_ft_full_lr1_k": {
+        "AUPRC_mean_over_runs": 0.03607523878626321,
+        "AUROC_mean_over_runs": 0.7775319890597264,
+        "AUROC_run_interval95": [
+          0.7610090597287191,
+          0.7878937353877178
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            0.026804687436036853,
+            0.070181026972289
+          ],
+          "gain_vs_source_mean": 0.04798605961919936,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            0.46203967715458966,
+            0.8974536065288964
+          ],
+          "share_of_gap_recovered_mean": 0.7141543707600669,
+          "target_minus_source_gap_interval95": [
+            0.05454597591426402,
+            0.07894956064915626
+          ],
+          "target_minus_source_gap_mean": 0.06674776828171014
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.7951920407535517,
+          "gain_vs_source": 0.055578123993275,
+          "share_of_gap_recovered": 0.9171906685370939,
+          "source_gru_AUROC": 0.7396139167602767,
+          "target_gru_AUROC": 0.8002099584556434,
+          "target_minus_source_gap": 0.0605960416953667
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.03942788917906462,
+          "AUROC": 0.7951920407535517
+        },
+        "n_runs": 6
+      },
+      "k200_ft_out_k": {
+        "AUPRC_mean_over_runs": 0.03284516312422394,
+        "AUROC_mean_over_runs": 0.7475400534726159,
+        "AUROC_run_interval95": [
+          0.7364247228098678,
+          0.7596500643295401
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            0.006697439993209708,
+            0.027270876862909632
+          ],
+          "gain_vs_source_mean": 0.01799412403208887,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            0.12195661584080689,
+            0.3472142118699394
+          ],
+          "share_of_gap_recovered_mean": 0.2626484470901758,
+          "target_minus_source_gap_interval95": [
+            0.05454597591426402,
+            0.07894956064915626
+          ],
+          "target_minus_source_gap_mean": 0.06674776828171014
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.756652335748267,
+          "gain_vs_source": 0.0170384189879903,
+          "share_of_gap_recovered": 0.281180395802868,
+          "source_gru_AUROC": 0.7396139167602767,
+          "target_gru_AUROC": 0.8002099584556434,
+          "target_minus_source_gap": 0.0605960416953667
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.034123587308325536,
+          "AUROC": 0.756652335748267
+        },
+        "n_runs": 6
+      },
+      "k200_ft_testing_k": {
+        "AUPRC_mean_over_runs": 0.04212919784811306,
+        "AUROC_mean_over_runs": 0.7820895689057924,
+        "AUROC_run_interval95": [
+          0.7674275989606811,
+          0.7974271041637028
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            0.03310062202822704,
+            0.07383607267337547
+          ],
+          "gain_vs_source_mean": 0.05254363946526543,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            0.593287981165132,
+            1.0065060558459515
+          ],
+          "share_of_gap_recovered_mean": 0.786348966103843,
+          "target_minus_source_gap_interval95": [
+            0.05454597591426402,
+            0.07894956064915626
+          ],
+          "target_minus_source_gap_mean": 0.06674776828171014
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.7990679108655083,
+          "gain_vs_source": 0.05945399410523167,
+          "share_of_gap_recovered": 0.9811530991433991,
+          "source_gru_AUROC": 0.7396139167602767,
+          "target_gru_AUROC": 0.8002099584556434,
+          "target_minus_source_gap": 0.0605960416953667
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.045588686567286596,
+          "AUROC": 0.7990679108655083
+        },
+        "n_runs": 6
+      },
+      "k200_ft_values_k": {
+        "AUPRC_mean_over_runs": 0.030802171474617532,
+        "AUROC_mean_over_runs": 0.7427021262466383,
+        "AUROC_run_interval95": [
+          0.7275839061567497,
+          0.7560670929672896
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            -0.006972308416172204,
+            0.027181247811532
+          ],
+          "gain_vs_source_mean": 0.013156196806111261,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            -0.13533949881514082,
+            0.3442862453956226
+          ],
+          "share_of_gap_recovered_mean": 0.18139079416761114,
+          "target_minus_source_gap_interval95": [
+            0.05454597591426402,
+            0.07894956064915626
+          ],
+          "target_minus_source_gap_mean": 0.06674776828171014
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.7596001391759878,
+          "gain_vs_source": 0.01998622241571113,
+          "share_of_gap_recovered": 0.3298271942610951,
+          "source_gru_AUROC": 0.7396139167602767,
+          "target_gru_AUROC": 0.8002099584556434,
+          "target_minus_source_gap": 0.0605960416953667
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.033180724288642445,
+          "AUROC": 0.7596001391759878
+        },
+        "n_runs": 6
+      },
+      "k25_ft_full_k": {
+        "AUPRC_mean_over_runs": 0.03215266353083402,
+        "AUROC_mean_over_runs": 0.7317019456384899,
+        "AUROC_run_interval95": [
+          0.711886949609061,
+          0.7502987559237699
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            -0.00806915782508763,
+            0.011649989417831227
+          ],
+          "gain_vs_source_mean": 0.0021560161979629067,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            -0.14419454401517584,
+            0.15313533805274573
+          ],
+          "share_of_gap_recovered_mean": 0.030187963129913762,
+          "target_minus_source_gap_interval95": [
+            0.05454597591426402,
+            0.07894956064915626
+          ],
+          "target_minus_source_gap_mean": 0.06674776828171014
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.746375592357218,
+          "gain_vs_source": 0.006761675596941297,
+          "share_of_gap_recovered": 0.1115860938728331,
+          "source_gru_AUROC": 0.7396139167602767,
+          "target_gru_AUROC": 0.8002099584556434,
+          "target_minus_source_gap": 0.0605960416953667
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.034530851341382326,
+          "AUROC": 0.746375592357218
+        },
+        "n_runs": 6
+      },
+      "k25_ft_full_lr1_k": {
+        "AUPRC_mean_over_runs": 0.0305958644463253,
+        "AUROC_mean_over_runs": 0.7166077030304739,
+        "AUROC_run_interval95": [
+          0.6609267878654265,
+          0.7494613654331983
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            -0.058559583800196574,
+            0.029974993767575217
+          ],
+          "gain_vs_source_mean": -0.012938226410053044,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            -0.9313739096627642,
+            0.38388339654805437
+          ],
+          "share_of_gap_recovered_mean": -0.213774022367798,
+          "target_minus_source_gap_interval95": [
+            0.05454597591426402,
+            0.07894956064915626
+          ],
+          "target_minus_source_gap_mean": 0.06674776828171014
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.7509668297360881,
+          "gain_vs_source": 0.011352912975811424,
+          "share_of_gap_recovered": 0.18735403597623923,
+          "source_gru_AUROC": 0.7396139167602767,
+          "target_gru_AUROC": 0.8002099584556434,
+          "target_minus_source_gap": 0.0605960416953667
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.0327752823636082,
+          "AUROC": 0.7509668297360881
+        },
+        "n_runs": 6
+      },
+      "k25_ft_out_k": {
+        "AUPRC_mean_over_runs": 0.03131887778609345,
+        "AUROC_mean_over_runs": 0.7308291589699896,
+        "AUROC_run_interval95": [
+          0.7159259188065449,
+          0.7448976405066199
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            -0.003922800675882326,
+            0.006041263951959683
+          ],
+          "gain_vs_source_mean": 0.0012832295294626002,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            -0.07132934154257423,
+            0.07652055188510092
+          ],
+          "share_of_gap_recovered_mean": 0.0144271698125239,
+          "target_minus_source_gap_interval95": [
+            0.05454597591426402,
+            0.07894956064915626
+          ],
+          "target_minus_source_gap_mean": 0.06674776828171014
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.739484051340704,
+          "gain_vs_source": -0.00012986541957260567,
+          "share_of_gap_recovered": -0.002143133708724335,
+          "source_gru_AUROC": 0.7396139167602767,
+          "target_gru_AUROC": 0.8002099584556434,
+          "target_minus_source_gap": 0.0605960416953667
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.03300265326894129,
+          "AUROC": 0.739484051340704
+        },
+        "n_runs": 6
+      },
+      "k25_ft_testing_k": {
+        "AUPRC_mean_over_runs": 0.035668898928177116,
+        "AUROC_mean_over_runs": 0.7482517753527848,
+        "AUROC_run_interval95": [
+          0.7377483610888333,
+          0.7590105738430699
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            0.00692778262093445,
+            0.028730832994866104
+          ],
+          "gain_vs_source_mean": 0.018705845912257768,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            0.1270081340523381,
+            0.36391377936278807
+          ],
+          "share_of_gap_recovered_mean": 0.2703594651071411,
+          "target_minus_source_gap_interval95": [
+            0.05454597591426402,
+            0.07894956064915626
+          ],
+          "target_minus_source_gap_mean": 0.06674776828171014
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.7653775722175175,
+          "gain_vs_source": 0.025763655457240797,
+          "share_of_gap_recovered": 0.4251706008580877,
+          "source_gru_AUROC": 0.7396139167602767,
+          "target_gru_AUROC": 0.8002099584556434,
+          "target_minus_source_gap": 0.0605960416953667
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.03877673797688154,
+          "AUROC": 0.7653775722175175
+        },
+        "n_runs": 6
+      },
+      "k25_ft_values_k": {
+        "AUPRC_mean_over_runs": 0.030650266783453426,
+        "AUROC_mean_over_runs": 0.7181007631304029,
+        "AUROC_run_interval95": [
+          0.6834783486967597,
+          0.7452321545101852
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            -0.036008022968863365,
+            0.005132017153594723
+          ],
+          "gain_vs_source_mean": -0.0114451663101241,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            -0.6099306688776676,
+            0.06736659750919634
+          ],
+          "share_of_gap_recovered_mean": -0.17922630979591567,
+          "target_minus_source_gap_interval95": [
+            0.05454597591426402,
+            0.07894956064915626
+          ],
+          "target_minus_source_gap_mean": 0.06674776828171014
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.7358036438336648,
+          "gain_vs_source": -0.0038102729266118462,
+          "share_of_gap_recovered": -0.06287989809247206,
+          "source_gru_AUROC": 0.7396139167602767,
+          "target_gru_AUROC": 0.8002099584556434,
+          "target_minus_source_gap": 0.0605960416953667
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.033890008647061834,
+          "AUROC": 0.7358036438336648
+        },
+        "n_runs": 6
+      },
+      "k50_ft_full_k": {
+        "AUPRC_mean_over_runs": 0.03276707470803466,
+        "AUROC_mean_over_runs": 0.7430762490581487,
+        "AUROC_run_interval95": [
+          0.7279237666176734,
+          0.7556340862830214
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            0.009462390030778312,
+            0.01917960792145046
+          ],
+          "gain_vs_source_mean": 0.013530319617621763,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            0.14172286328576186,
+            0.2437295870692294
+          ],
+          "share_of_gap_recovered_mean": 0.20226280507808,
+          "target_minus_source_gap_interval95": [
+            0.05454597591426402,
+            0.07894956064915626
+          ],
+          "target_minus_source_gap_mean": 0.06674776828171014
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.7592572223252555,
+          "gain_vs_source": 0.01964330556497884,
+          "share_of_gap_recovered": 0.32416813071274936,
+          "source_gru_AUROC": 0.7396139167602767,
+          "target_gru_AUROC": 0.8002099584556434,
+          "target_minus_source_gap": 0.0605960416953667
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.03457602466740372,
+          "AUROC": 0.7592572223252555
+        },
+        "n_runs": 6
+      },
+      "k50_ft_full_lr1_k": {
+        "AUPRC_mean_over_runs": 0.033069330430107145,
+        "AUROC_mean_over_runs": 0.730283136727013,
+        "AUROC_run_interval95": [
+          0.7199894078443001,
+          0.750980990382626
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            -0.020279877105245384,
+            0.010450215019148973
+          ],
+          "gain_vs_source_mean": 0.0007372072864860746,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            -0.37179419316140794,
+            0.16707755436294333
+          ],
+          "share_of_gap_recovered_mean": -0.0048388908266596,
+          "target_minus_source_gap_interval95": [
+            0.05454597591426402,
+            0.07894956064915626
+          ],
+          "target_minus_source_gap_mean": 0.06674776828171014
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.7653547229597704,
+          "gain_vs_source": 0.025740806199493704,
+          "share_of_gap_recovered": 0.42479352577021384,
+          "source_gru_AUROC": 0.7396139167602767,
+          "target_gru_AUROC": 0.8002099584556434,
+          "target_minus_source_gap": 0.0605960416953667
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.03661610053006255,
+          "AUROC": 0.7653547229597704
+        },
+        "n_runs": 6
+      },
+      "k50_ft_out_k": {
+        "AUPRC_mean_over_runs": 0.030006373765762696,
+        "AUROC_mean_over_runs": 0.7348366545707066,
+        "AUROC_run_interval95": [
+          0.7200538797719283,
+          0.7501341162833018
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            -0.0019495851319163288,
+            0.016118731419651686
+          ],
+          "gain_vs_source_mean": 0.005290725130179567,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            -0.03574205244729159,
+            0.20993111783017065
+          ],
+          "share_of_gap_recovered_mean": 0.07293933398378992,
+          "target_minus_source_gap_interval95": [
+            0.05454597591426402,
+            0.07894956064915626
+          ],
+          "target_minus_source_gap_mean": 0.06674776828171014
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.7439405663000858,
+          "gain_vs_source": 0.004326649539809102,
+          "share_of_gap_recovered": 0.07140152093696785,
+          "source_gru_AUROC": 0.7396139167602767,
+          "target_gru_AUROC": 0.8002099584556434,
+          "target_minus_source_gap": 0.0605960416953667
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.03143987084837753,
+          "AUROC": 0.7439405663000858
+        },
+        "n_runs": 6
+      },
+      "k50_ft_testing_k": {
+        "AUPRC_mean_over_runs": 0.03600594968287996,
+        "AUROC_mean_over_runs": 0.7522592445854239,
+        "AUROC_run_interval95": [
+          0.7346576212558138,
+          0.768108639440018
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            0.01730375831726634,
+            0.031029399800190607
+          ],
+          "gain_vs_source_mean": 0.022713315144897012,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            0.23463633442470103,
+            0.4678151327846145
+          ],
+          "share_of_gap_recovered_mean": 0.3465111288525968,
+          "target_minus_source_gap_interval95": [
+            0.05454597591426402,
+            0.07894956064915626
+          ],
+          "target_minus_source_gap_mean": 0.06674776828171014
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.7689411150857033,
+          "gain_vs_source": 0.02932719832542663,
+          "share_of_gap_recovered": 0.4839787798824003,
+          "source_gru_AUROC": 0.7396139167602767,
+          "target_gru_AUROC": 0.8002099584556434,
+          "target_minus_source_gap": 0.0605960416953667
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.03806947582176909,
+          "AUROC": 0.7689411150857033
+        },
+        "n_runs": 6
+      },
+      "k50_ft_values_k": {
+        "AUPRC_mean_over_runs": 0.03171097352536488,
+        "AUROC_mean_over_runs": 0.7220782874555808,
+        "AUROC_run_interval95": [
+          0.710546555075907,
+          0.7400362226194046
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            -0.01920800930756228,
+            0.0005872698269519944
+          ],
+          "gain_vs_source_mean": -0.007467641984946168,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            -0.35214347136723056,
+            0.00654691899801384
+          ],
+          "share_of_gap_recovered_mean": -0.12830337056537988,
+          "target_minus_source_gap_interval95": [
+            0.05454597591426402,
+            0.07894956064915626
+          ],
+          "target_minus_source_gap_mean": 0.06674776828171014
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.7476689544797459,
+          "gain_vs_source": 0.008055037719469249,
+          "share_of_gap_recovered": 0.13293009731500588,
+          "source_gru_AUROC": 0.7396139167602767,
+          "target_gru_AUROC": 0.8002099584556434,
+          "target_minus_source_gap": 0.0605960416953667
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.03627003529953212,
+          "AUROC": 0.7476689544797459
+        },
+        "n_runs": 6
+      }
+    },
+    "B_to_A": {
+      "k100_ft_full_k": {
+        "AUPRC_mean_over_runs": 0.027247348735821977,
+        "AUROC_mean_over_runs": 0.6199185259380201,
+        "AUROC_run_interval95": [
+          0.6080639942041643,
+          0.6343920262132896
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            0.010598335918934401,
+            0.03968474163508823
+          ],
+          "gain_vs_source_mean": 0.023635027812945335,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            0.07329487764057156,
+            0.258519749225189
+          ],
+          "share_of_gap_recovered_mean": 0.15845507241081222,
+          "target_minus_source_gap_interval95": [
+            0.14293183208241822,
+            0.1535075821248767
+          ],
+          "target_minus_source_gap_mean": 0.14821970710364746
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.6404722868949193,
+          "gain_vs_source": 0.04128608885260632,
+          "share_of_gap_recovered": 0.27476638264879877,
+          "source_gru_AUROC": 0.599186198042313,
+          "target_gru_AUROC": 0.7494450778026417,
+          "target_minus_source_gap": 0.1502588797603287
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.02897163984837584,
+          "AUROC": 0.6404722868949193
+        },
+        "n_runs": 6
+      },
+      "k100_ft_full_lr1_k": {
+        "AUPRC_mean_over_runs": 0.029991929974318213,
+        "AUROC_mean_over_runs": 0.6350415791799403,
+        "AUROC_run_interval95": [
+          0.617961979482793,
+          0.6509163055188065
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            0.022860641517873273,
+            0.05581496755388682
+          ],
+          "gain_vs_source_mean": 0.03875808105486548,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            0.1504296055888157,
+            0.3665571547262561
+          ],
+          "share_of_gap_recovered_mean": 0.26140316439713046,
+          "target_minus_source_gap_interval95": [
+            0.14293183208241822,
+            0.1535075821248767
+          ],
+          "target_minus_source_gap_mean": 0.14821970710364746
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.6689951827987753,
+          "gain_vs_source": 0.06980898475646236,
+          "share_of_gap_recovered": 0.46459140962458645,
+          "source_gru_AUROC": 0.599186198042313,
+          "target_gru_AUROC": 0.7494450778026417,
+          "target_minus_source_gap": 0.1502588797603287
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.03328154087566775,
+          "AUROC": 0.6689951827987753
+        },
+        "n_runs": 6
+      },
+      "k100_ft_out_k": {
+        "AUPRC_mean_over_runs": 0.023483054917951742,
+        "AUROC_mean_over_runs": 0.5933150889282754,
+        "AUROC_run_interval95": [
+          0.5881285621498387,
+          0.5991019590650576
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            -0.009337096135391285,
+            0.004087538543781605
+          ],
+          "gain_vs_source_mean": -0.0029684091967993043,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            -0.06497978356090384,
+            0.02662760032567276
+          ],
+          "share_of_gap_recovered_mean": -0.02058174923973038,
+          "target_minus_source_gap_interval95": [
+            0.14293183208241822,
+            0.1535075821248767
+          ],
+          "target_minus_source_gap_mean": 0.14821970710364746
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.6016118337887963,
+          "gain_vs_source": 0.0024256357464833567,
+          "share_of_gap_recovered": 0.016143044260361724,
+          "source_gru_AUROC": 0.599186198042313,
+          "target_gru_AUROC": 0.7494450778026417,
+          "target_minus_source_gap": 0.1502588797603287
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.02390023476031331,
+          "AUROC": 0.6016118337887963
+        },
+        "n_runs": 6
+      },
+      "k100_ft_testing_k": {
+        "AUPRC_mean_over_runs": 0.030569139160430345,
+        "AUROC_mean_over_runs": 0.640866694185566,
+        "AUROC_run_interval95": [
+          0.6161473532145889,
+          0.6657759916242324
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            0.02104601524966919,
+            0.07106870704603106
+          ],
+          "gain_vs_source_mean": 0.044583196060491215,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            0.13876715474355011,
+            0.46296545136264
+          ],
+          "share_of_gap_recovered_mean": 0.2995794199632233,
+          "target_minus_source_gap_interval95": [
+            0.14293183208241822,
+            0.1535075821248767
+          ],
+          "target_minus_source_gap_mean": 0.14821970710364746
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.6655057168694056,
+          "gain_vs_source": 0.06631951882709264,
+          "share_of_gap_recovered": 0.4413683832388207,
+          "source_gru_AUROC": 0.599186198042313,
+          "target_gru_AUROC": 0.7494450778026417,
+          "target_minus_source_gap": 0.1502588797603287
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.0337165710621787,
+          "AUROC": 0.6655057168694056
+        },
+        "n_runs": 6
+      },
+      "k100_ft_values_k": {
+        "AUPRC_mean_over_runs": 0.026629081388327435,
+        "AUROC_mean_over_runs": 0.620432275496817,
+        "AUROC_run_interval95": [
+          0.6140951648509461,
+          0.6281397465484642
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            0.01662950656571613,
+            0.03125889230737465
+          ],
+          "gain_vs_source_mean": 0.024148777371742314,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            0.11510532971486445,
+            0.21271717240158727
+          ],
+          "share_of_gap_recovered_mean": 0.1630954427640435,
+          "target_minus_source_gap_interval95": [
+            0.14293183208241822,
+            0.1535075821248767
+          ],
+          "target_minus_source_gap_mean": 0.14821970710364746
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.6332052328434211,
+          "gain_vs_source": 0.03401903480110813,
+          "share_of_gap_recovered": 0.22640282461422837,
+          "source_gru_AUROC": 0.599186198042313,
+          "target_gru_AUROC": 0.7494450778026417,
+          "target_minus_source_gap": 0.1502588797603287
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.02802006283284636,
+          "AUROC": 0.6332052328434211
+        },
+        "n_runs": 6
+      },
+      "k200_ft_full_k": {
+        "AUPRC_mean_over_runs": 0.030342544690329893,
+        "AUROC_mean_over_runs": 0.6508496714819982,
+        "AUROC_run_interval95": [
+          0.6358535419051937,
+          0.6597199671840844
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            0.04075220394027407,
+            0.06275101096824415
+          ],
+          "gain_vs_source_mean": 0.054566173356923466,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            0.2680381602527084,
+            0.4317666620251764
+          ],
+          "share_of_gap_recovered_mean": 0.3685697358193603,
+          "target_minus_source_gap_interval95": [
+            0.14293183208241822,
+            0.1535075821248767
+          ],
+          "target_minus_source_gap_mean": 0.14821970710364746
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.6609149002396005,
+          "gain_vs_source": 0.061728702197287544,
+          "share_of_gap_recovered": 0.41081566890255183,
+          "source_gru_AUROC": 0.599186198042313,
+          "target_gru_AUROC": 0.7494450778026417,
+          "target_minus_source_gap": 0.1502588797603287
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.03142132305664484,
+          "AUROC": 0.6609149002396005
+        },
+        "n_runs": 6
+      },
+      "k200_ft_full_lr1_k": {
+        "AUPRC_mean_over_runs": 0.03327533500354386,
+        "AUROC_mean_over_runs": 0.6701766246805433,
+        "AUROC_run_interval95": [
+          0.6510021741294174,
+          0.6928363786016681
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            0.055900836164497716,
+            0.09537072031643823
+          ],
+          "gain_vs_source_mean": 0.07389312655546847,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            0.36804501346156576,
+            0.6619222645539184
+          ],
+          "share_of_gap_recovered_mean": 0.49955281964351056,
+          "target_minus_source_gap_interval95": [
+            0.14293183208241822,
+            0.1535075821248767
+          ],
+          "target_minus_source_gap_mean": 0.14821970710364746
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.6881243493528629,
+          "gain_vs_source": 0.08893815131054994,
+          "share_of_gap_recovered": 0.5918994701172486,
+          "source_gru_AUROC": 0.599186198042313,
+          "target_gru_AUROC": 0.7494450778026417,
+          "target_minus_source_gap": 0.1502588797603287
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.03585033571937774,
+          "AUROC": 0.6881243493528629
+        },
+        "n_runs": 6
+      },
+      "k200_ft_out_k": {
+        "AUPRC_mean_over_runs": 0.024311174034382602,
+        "AUROC_mean_over_runs": 0.6006117888208,
+        "AUROC_run_interval95": [
+          0.5887877815101785,
+          0.6103923312902029
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            -0.006313556454741229,
+            0.01568504671200152
+          ],
+          "gain_vs_source_mean": 0.004328290695725157,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            -0.041245895105829954,
+            0.10217766767534592
+          ],
+          "share_of_gap_recovered_mean": 0.028394556240931252,
+          "target_minus_source_gap_interval95": [
+            0.14293183208241822,
+            0.1535075821248767
+          ],
+          "target_minus_source_gap_mean": 0.14821970710364746
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.606334646951003,
+          "gain_vs_source": 0.007148448908690042,
+          "share_of_gap_recovered": 0.04757421937453691,
+          "source_gru_AUROC": 0.599186198042313,
+          "target_gru_AUROC": 0.7494450778026417,
+          "target_minus_source_gap": 0.1502588797603287
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.024758932203894444,
+          "AUROC": 0.606334646951003
+        },
+        "n_runs": 6
+      },
+      "k200_ft_testing_k": {
+        "AUPRC_mean_over_runs": 0.03515497377477307,
+        "AUROC_mean_over_runs": 0.6881978353047818,
+        "AUROC_run_interval95": [
+          0.6678475876395459,
+          0.7053062058207278
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            0.07038192935431593,
+            0.10784054753549781
+          ],
+          "gain_vs_source_mean": 0.09191433717970694,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            0.4878151355094981,
+            0.748085390615441
+          ],
+          "share_of_gap_recovered_mean": 0.6208974653900855,
+          "target_minus_source_gap_interval95": [
+            0.14293183208241822,
+            0.1535075821248767
+          ],
+          "target_minus_source_gap_mean": 0.14821970710364746
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.7001694733250153,
+          "gain_vs_source": 0.10098327528270234,
+          "share_of_gap_recovered": 0.6720619469796149,
+          "source_gru_AUROC": 0.599186198042313,
+          "target_gru_AUROC": 0.7494450778026417,
+          "target_minus_source_gap": 0.1502588797603287
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.037075458293300965,
+          "AUROC": 0.7001694733250153
+        },
+        "n_runs": 6
+      },
+      "k200_ft_values_k": {
+        "AUPRC_mean_over_runs": 0.03060756174796091,
+        "AUROC_mean_over_runs": 0.6425160154887993,
+        "AUROC_run_interval95": [
+          0.6267181377126982,
+          0.6547319880482564
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            0.03161679974777852,
+            0.05726632976302651
+          ],
+          "gain_vs_source_mean": 0.046232517363724544,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            0.20821034743339098,
+            0.39728800911768547
+          ],
+          "share_of_gap_recovered_mean": 0.31263699316413085,
+          "target_minus_source_gap_interval95": [
+            0.14293183208241822,
+            0.1535075821248767
+          ],
+          "target_minus_source_gap_mean": 0.14821970710364746
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.6509106200207854,
+          "gain_vs_source": 0.05172442197847238,
+          "share_of_gap_recovered": 0.3442353760455004,
+          "source_gru_AUROC": 0.599186198042313,
+          "target_gru_AUROC": 0.7494450778026417,
+          "target_minus_source_gap": 0.1502588797603287
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.03215150422066467,
+          "AUROC": 0.6509106200207854
+        },
+        "n_runs": 6
+      },
+      "k25_ft_full_k": {
+        "AUPRC_mean_over_runs": 0.024454556789925943,
+        "AUROC_mean_over_runs": 0.6036115338022362,
+        "AUROC_run_interval95": [
+          0.5987154089651476,
+          0.6111322759271979
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            0.0009087147193047457,
+            0.015373697532188813
+          ],
+          "gain_vs_source_mean": 0.007328035677161375,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            0.006357679084255752,
+            0.10095571615479439
+          ],
+          "share_of_gap_recovered_mean": 0.04907766552708128,
+          "target_minus_source_gap_interval95": [
+            0.14293183208241822,
+            0.1535075821248767
+          ],
+          "target_minus_source_gap_mean": 0.14821970710364746
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.60941936573152,
+          "gain_vs_source": 0.010233167689207012,
+          "share_of_gap_recovered": 0.06810358033767779,
+          "source_gru_AUROC": 0.599186198042313,
+          "target_gru_AUROC": 0.7494450778026417,
+          "target_minus_source_gap": 0.1502588797603287
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.024748229272299617,
+          "AUROC": 0.60941936573152
+        },
+        "n_runs": 6
+      },
+      "k25_ft_full_lr1_k": {
+        "AUPRC_mean_over_runs": 0.02534891168544146,
+        "AUROC_mean_over_runs": 0.6057721507907559,
+        "AUROC_run_interval95": [
+          0.5904564318313988,
+          0.6212580970161421
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            -0.0074032798405494205,
+            0.026156759051222403
+          ],
+          "gain_vs_source_mean": 0.009488652665681108,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            -0.051795878725464706,
+            0.17115524276365554
+          ],
+          "share_of_gap_recovered_mean": 0.06253445896516674,
+          "target_minus_source_gap_interval95": [
+            0.14293183208241822,
+            0.1535075821248767
+          ],
+          "target_minus_source_gap_mean": 0.14821970710364746
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.6134968817788727,
+          "gain_vs_source": 0.014310683736559748,
+          "share_of_gap_recovered": 0.09524018653264345,
+          "source_gru_AUROC": 0.599186198042313,
+          "target_gru_AUROC": 0.7494450778026417,
+          "target_minus_source_gap": 0.1502588797603287
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.02588459087574556,
+          "AUROC": 0.6134968817788727
+        },
+        "n_runs": 6
+      },
+      "k25_ft_out_k": {
+        "AUPRC_mean_over_runs": 0.023328561398149733,
+        "AUROC_mean_over_runs": 0.5951995854648318,
+        "AUROC_run_interval95": [
+          0.5903582099842863,
+          0.5989118322418383
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            -0.006513220779420001,
+            0.0025036577415932515
+          ],
+          "gain_vs_source_mean": -0.0010839126602430287,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            -0.045300718929603204,
+            0.016380880444421562
+          ],
+          "share_of_gap_recovered_mean": -0.007501432771238375,
+          "target_minus_source_gap_interval95": [
+            0.14293183208241822,
+            0.1535075821248767
+          ],
+          "target_minus_source_gap_mean": 0.14821970710364746
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.5987857831801292,
+          "gain_vs_source": -0.0004004148621837844,
+          "share_of_gap_recovered": -0.0026648332719002594,
+          "source_gru_AUROC": 0.599186198042313,
+          "target_gru_AUROC": 0.7494450778026417,
+          "target_minus_source_gap": 0.1502588797603287
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.023455745928697366,
+          "AUROC": 0.5987857831801292
+        },
+        "n_runs": 6
+      },
+      "k25_ft_testing_k": {
+        "AUPRC_mean_over_runs": 0.026471907649007944,
+        "AUROC_mean_over_runs": 0.6111355128916789,
+        "AUROC_run_interval95": [
+          0.6065504266784706,
+          0.616197930274168
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            0.008690715006522326,
+            0.021490645695966717
+          ],
+          "gain_vs_source_mean": 0.014852014766604119,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            0.060803215630168606,
+            0.13999729132913002
+          ],
+          "share_of_gap_recovered_mean": 0.09911286016266778,
+          "target_minus_source_gap_interval95": [
+            0.14293183208241822,
+            0.1535075821248767
+          ],
+          "target_minus_source_gap_mean": 0.14821970710364746
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.6168020119259912,
+          "gain_vs_source": 0.017615813883678166,
+          "share_of_gap_recovered": 0.11723642497386093,
+          "source_gru_AUROC": 0.599186198042313,
+          "target_gru_AUROC": 0.7494450778026417,
+          "target_minus_source_gap": 0.1502588797603287
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.027316720216807963,
+          "AUROC": 0.6168020119259912
+        },
+        "n_runs": 6
+      },
+      "k25_ft_values_k": {
+        "AUPRC_mean_over_runs": 0.02331007268913594,
+        "AUROC_mean_over_runs": 0.5963553343402197,
+        "AUROC_run_interval95": [
+          0.5819235713792175,
+          0.6062201768300705
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            -0.013177766585702189,
+            0.011118838865150762
+          ],
+          "gain_vs_source_mean": 7.18362151449307e-05,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            -0.08648560086619134,
+            0.07290522763483082
+          ],
+          "share_of_gap_recovered_mean": 0.0004924816811555793,
+          "target_minus_source_gap_interval95": [
+            0.14293183208241822,
+            0.1535075821248767
+          ],
+          "target_minus_source_gap_mean": 0.14821970710364746
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.6043277226903906,
+          "gain_vs_source": 0.0051415246480776,
+          "share_of_gap_recovered": 0.03421777572332909,
+          "source_gru_AUROC": 0.599186198042313,
+          "target_gru_AUROC": 0.7494450778026417,
+          "target_minus_source_gap": 0.1502588797603287
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.023983160316686576,
+          "AUROC": 0.6043277226903906
+        },
+        "n_runs": 6
+      },
+      "k50_ft_full_k": {
+        "AUPRC_mean_over_runs": 0.02606146653362047,
+        "AUROC_mean_over_runs": 0.6156555261194602,
+        "AUROC_run_interval95": [
+          0.6060580502993158,
+          0.6227039351828398
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            0.008592392014085834,
+            0.02760259721792009
+          ],
+          "gain_vs_source_mean": 0.019372027994385383,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            0.05940154803498229,
+            0.18127575057398485
+          ],
+          "share_of_gap_recovered_mean": 0.13046786457422335,
+          "target_minus_source_gap_interval95": [
+            0.14293183208241822,
+            0.1535075821248767
+          ],
+          "target_minus_source_gap_mean": 0.14821970710364746
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.623213869070939,
+          "gain_vs_source": 0.02402767102862602,
+          "share_of_gap_recovered": 0.15990849304181887,
+          "source_gru_AUROC": 0.599186198042313,
+          "target_gru_AUROC": 0.7494450778026417,
+          "target_minus_source_gap": 0.1502588797603287
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.02668564803615373,
+          "AUROC": 0.623213869070939
+        },
+        "n_runs": 6
+      },
+      "k50_ft_full_lr1_k": {
+        "AUPRC_mean_over_runs": 0.02642602210099637,
+        "AUROC_mean_over_runs": 0.6170698707106275,
+        "AUROC_run_interval95": [
+          0.604046896153822,
+          0.6307007097124882
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            0.007672977878560208,
+            0.03587290011501973
+          ],
+          "gain_vs_source_mean": 0.020786372585552642,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            0.05313102297170577,
+            0.2336881320027406
+          ],
+          "share_of_gap_recovered_mean": 0.13956395470284252,
+          "target_minus_source_gap_interval95": [
+            0.14293183208241822,
+            0.1535075821248767
+          ],
+          "target_minus_source_gap_mean": 0.14821970710364746
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.6269133654642249,
+          "gain_vs_source": 0.027727167421911947,
+          "share_of_gap_recovered": 0.1845293101222259,
+          "source_gru_AUROC": 0.599186198042313,
+          "target_gru_AUROC": 0.7494450778026417,
+          "target_minus_source_gap": 0.1502588797603287
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.027449885085494494,
+          "AUROC": 0.6269133654642249
+        },
+        "n_runs": 6
+      },
+      "k50_ft_out_k": {
+        "AUPRC_mean_over_runs": 0.023827046985583758,
+        "AUROC_mean_over_runs": 0.5968665219696322,
+        "AUROC_run_interval95": [
+          0.5917768592199223,
+          0.5995932228456494
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            -0.0033928196876757827,
+            0.004854362079432517
+          ],
+          "gain_vs_source_mean": 0.0005830238445573658,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            -0.02353771131018232,
+            0.03162294664691903
+          ],
+          "share_of_gap_recovered_mean": 0.003646057295376984,
+          "target_minus_source_gap_interval95": [
+            0.14293183208241822,
+            0.1535075821248767
+          ],
+          "target_minus_source_gap_mean": 0.14821970710364746
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.6018693158589595,
+          "gain_vs_source": 0.002683117816646541,
+          "share_of_gap_recovered": 0.017856633970160456,
+          "source_gru_AUROC": 0.599186198042313,
+          "target_gru_AUROC": 0.7494450778026417,
+          "target_minus_source_gap": 0.1502588797603287
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.024077620033780653,
+          "AUROC": 0.6018693158589595
+        },
+        "n_runs": 6
+      },
+      "k50_ft_testing_k": {
+        "AUPRC_mean_over_runs": 0.02794450292071447,
+        "AUROC_mean_over_runs": 0.6297746330737474,
+        "AUROC_run_interval95": [
+          0.621917535629389,
+          0.6365166968238046
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            0.024451877344159073,
+            0.04108497174183093
+          ],
+          "gain_vs_source_mean": 0.03349113494867245,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            0.16928308103183218,
+            0.2707186021937234
+          ],
+          "share_of_gap_recovered_mean": 0.2257942138202845,
+          "target_minus_source_gap_interval95": [
+            0.14293183208241822,
+            0.1535075821248767
+          ],
+          "target_minus_source_gap_mean": 0.14821970710364746
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.6456461026588298,
+          "gain_vs_source": 0.046459904616516834,
+          "share_of_gap_recovered": 0.3091990615837345,
+          "source_gru_AUROC": 0.599186198042313,
+          "target_gru_AUROC": 0.7494450778026417,
+          "target_minus_source_gap": 0.1502588797603287
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.029422383725094182,
+          "AUROC": 0.6456461026588298
+        },
+        "n_runs": 6
+      },
+      "k50_ft_values_k": {
+        "AUPRC_mean_over_runs": 0.024584855219270858,
+        "AUROC_mean_over_runs": 0.6060814837652299,
+        "AUROC_run_interval95": [
+          0.596384436446601,
+          0.617787336375262
+        ],
+        "gap_recovery": {
+          "gain_vs_source_interval95": [
+            0.0012830984816813162,
+            0.02032167809003209
+          ],
+          "gain_vs_source_mean": 0.009797985640155013,
+          "n_matched_runs": 6,
+          "share_of_gap_recovered_interval95": [
+            0.008597214981499604,
+            0.14115781401746783
+          ],
+          "share_of_gap_recovered_mean": 0.0664179683120069,
+          "target_minus_source_gap_interval95": [
+            0.14293183208241822,
+            0.1535075821248767
+          ],
+          "target_minus_source_gap_mean": 0.14821970710364746
+        },
+        "mean_prediction_gap_recovery": {
+          "arm_AUROC": 0.6110588799171354,
+          "gain_vs_source": 0.011872681874822377,
+          "share_of_gap_recovered": 0.07901484354042815,
+          "source_gru_AUROC": 0.599186198042313,
+          "target_gru_AUROC": 0.7494450778026417,
+          "target_minus_source_gap": 0.1502588797603287
+        },
+        "mean_prediction_metrics": {
+          "AUPRC": 0.024916633135850446,
+          "AUROC": 0.6110588799171354
+        },
+        "n_runs": 6
+      }
+    }
+  },
+  "run_rows": 426,
+  "smoke": false,
+  "threads": 2
+}

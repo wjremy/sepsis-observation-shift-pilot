@@ -1,0 +1,147 @@
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[accepted]{ethdl2026}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[capitalize,noabbrev]{cleveref}
+\icmltitlerunning{Re-learning how a model reads testing}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Re-learning How a Model Reads Testing:\\
+    Few-Label Adaptation of Sepsis Models to Observation Shift}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Wesley Remy}{ETH}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{ETH}{Department of Computer Science, ETH Zurich, Zurich, Switzerland}
+  \icmlcorrespondingauthor{Wesley Remy}{weremy@student.ethz.ch}
+  \icmlkeywords{Observation shift, informative missingness, sepsis prediction, surgical fine-tuning, domain adaptation}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{Pilot study, run ahead of the group project \emph{Deep Time-Series Models under Observation Shift}, ETH Zurich Deep Learning course, Fall 2026.}
+
+\begin{abstract}
+Clinical time-series models learn from whether and when tests are ordered. This testing pattern reflects the habits of the hospital that supplied the training data, and it changes at a new hospital. We impose testing policies on real sepsis records (PhysioNet 2019), with the clinical signs that drive testing hidden from the model, and compare against a model trained on the new policy; this isolates the loss caused by misreading the pattern. Changing how often laboratory tests are ordered costs a GRU at most 0.004 AUROC. Reversing which patients are tested costs 0.012 at the same test rate and 0.036 when the reversal also adds tests. We recover this loss by re-learning only the first-layer weights that read the measurement indicators and the time since each variable was last measured. Under the strong imposed reversal, with 100 septic patients from the new hospital, this recovers 68\% of the 0.036 loss, against 44\% for full fine-tuning, 47\% for the whole first layer and 44\% for an equal number of randomly chosen first-layer weights. Between the two real hospitals in the data, from A to B, it recovers 61\% of the 0.068 AUROC gap to a model trained at B, against 29\% for full fine-tuning. That gap includes every difference between the hospitals, not only testing.
+\end{abstract}
+
+\section{Introduction}
+
+A lactate is ordered because a clinician is worried. A sepsis model that sees the order therefore learns something about the patient before the result is back. Order presence and timing can predict outcomes as well as the results themselves \citep{agniel2018}, because they record the clinician's judgement \citep{sisk2021}. That judgement follows local habits: which tests are routine, which are ordered on suspicion, and what counts as suspicious. A model trained at one hospital and deployed at another reads the new hospital's testing pattern with the old hospital's meaning. We call this \emph{observation shift}.
+
+Two losses follow. The new hospital may record fewer or different values, which no adaptation can recover. Separately, the model may misread the pattern it does see. This \emph{mismatch loss} is what adaptation can fix. On a real pair of hospitals both losses are mixed with every other difference between the hospitals, so a real pair alone cannot show how large the mismatch loss is or whether a method removes it.
+
+We make two contributions. First, a protocol that imposes testing policies on real sepsis records, driven by clinical signs the model never sees, and isolates the mismatch loss with a model trained on the new policy. With it we show which changes in testing hurt a GRU: reversing which patients are tested does, changing how often tests are ordered does not. Second, a targeted adaptation: re-learn only the first-layer weights that read the testing pattern, using a few labelled patients from the new hospital. It recovers more of the mismatch loss than full fine-tuning, the whole first layer, the output layer, or an equal number of other first-layer weights, and it also adapts best between the two real hospitals of the PhysioNet 2019 data.
+
+\textbf{Related work.} Recurrent models use missingness directly through indicators and time gaps \citep{che2018}. That a change in the meaning of missingness can hurt even at the same missingness rate has been shown in simulation \citep{groenwold2020}, and its effect on the optimal predictor has been analysed for static data \citep{zhou2023,rockenschaub2024}. Removing indicators can improve transfer between hospitals \citep{futoma2021}, including on the PhysioNet 2019 pair we use \citep{singh2021}. Which part of a network to re-learn depends on the kind of shift \citep{lee2023}, and re-training only the last layer can remove spurious features \citep{kirichenko2023}. Deep sepsis models lose accuracy across sites and are usually fine-tuned on site data \citep{moor2023}. We found no work that isolates the mismatch loss of a testing-policy change on real clinical time series, and none that adapts only the weights reading the testing pattern.
+
+\section{Method}
+
+\textbf{Model.} Each hour $t$ the GRU receives the last observed value of each of $D$ variables ($v_t$, standardised, 0 before the first measurement), the measurement indicators $m_t \in \{0,1\}^D$, the hours since each variable was last measured ($\delta_t$, scaled), the time since admission, and static variables $s$, together $x_t = [v_t, m_t, \delta_t, t/T, s]$. One GRU layer with 128 hidden units feeds a linear output that predicts the hourly sepsis label. In the first layer the input enters through
+\begin{equation*}
+W_{ih} x_t = W_v v_t + W_m m_t + W_\delta \delta_t + W_r [t/T, s],
+\end{equation*}
+so $W_m$ and $W_\delta$ are the only weights that read the testing pattern.
+
+\textbf{Targeted re-learning.} Given $k$ labelled septic patients from the new hospital, plus non-septic patients at the training prevalence, we fine-tune only the columns $[W_m, W_\delta]$ of the source GRU. A gradient mask leaves every other parameter unchanged. This is 2D of the input columns (23{,}040 of 87{,}297 weights for $D=30$). The recurrent weights, the value weights and the output layer keep what the source hospital taught them; only the reading of the testing pattern is re-learned.
+
+\textbf{Comparisons.} All start from the same source model and use the same patients. \emph{Full fine-tuning} re-learns every parameter, and \emph{whole first layer} re-learns all of $W_{ih}$ and its bias (surgical fine-tuning of the input layer, \citealp{lee2023}); for both we report the better of two learning rates ($10^{-3}$, $10^{-4}$) at each $k$. \emph{Output layer} re-learns only the final linear layer. Two controls have the structure of our method on other channels: the \emph{value weights} $W_v$ (D columns), and an equal number (2D) of \emph{random} first-layer columns.
+
+\section{Experimental Setup}
+
+\textbf{Data.} PhysioNet/CinC 2019 \citep{reyna2020}: hospital A (20{,}336 patients) and hospital B (20{,}000), first 72 ICU hours, 34 vital-sign and laboratory variables, age, sex and time since hospital admission, and the released hourly label (positive from 6 hours before sepsis onset). Each hospital is split by patient into 70/15/15\% training, validation and test sets.
+
+\textbf{Imposed policies.} We pool both hospitals and impose testing policies by removing laboratory measurements, never by adding any. A patient is \emph{worrying} in hour $t$ when at least two SIRS criteria hold on the last recorded values: temperature above 38 or below 36\,$^\circ$C, heart rate above 90, respiratory rate above 20, or white cell count above 12 or below 4 (30\% of hours). These four variables drive the policy and are removed from every model's input, so the testing pattern carries information the remaining values do not. Under the source policy A, each of 25 laboratory measurements is kept with probability 1 in a worrying hour and with probability $p$ otherwise ($p = 0.05$, \emph{strong}; $p = 0.3$, \emph{moderate}). The target policy B either keeps A's rule (\emph{same}), halves or doubles A's probabilities (\emph{rate}), keeps tests independently of worry at A's rate (\emph{selective $\to$ routine}), or \emph{reverses} the rule, keeping tests with probability 1 when the patient is not worrying and $p$ when worrying. The plain reversal keeps 68\% of laboratory measurements against 37\% under A; a rate-matched reversal scales its probabilities so that it keeps 37\%. Finally, \emph{routine $\to$ selective} trains the source model under random testing at A's rate and evaluates it under A's selective rule. A GRU trained on B-policy records of the same patients is the reference: its AUROC minus that of the A-trained GRU, both on B-policy test records, is the mismatch loss.
+
+\textbf{Real pair.} The source GRU is trained on one hospital and evaluated on the other; a GRU trained on the target hospital is the reference.
+
+\textbf{Few-label protocol.} For $k \in \{25, 50, 100, 200\}$ septic patients from the target training split, 80\% are used to fit and 20\% for early stopping (patience 3, at most 30 epochs), with 3 draws of patients and 2 model seeds. We report hourly AUROC on the target test split, the share of the gap recovered, (arm $-$ source)/(reference $-$ source), and paired differences over the 6 seed--draw pairs with 95\% $t$ intervals.
+
+\section{Results}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_mismatch.pdf}
+  \vskip -0.1in
+  \caption{Mismatch loss under imposed policies (strong source policy; bars: mean of 2 seeds, whiskers: range of the 2 seeds; dotted line: 0.01). Only reversing which patients are tested costs more than 0.01 AUROC.}
+  \label{fig:mismatch}
+  \vskip -0.1in
+\end{figure}
+
+\textbf{Reversing who is tested hurts; changing how often does not.} \Cref{fig:mismatch} shows the mismatch loss for each change of policy. Halving or doubling the test rate costs at most 0.004 AUROC, and making testing routine costs 0.003. Reversing which patients are tested costs 0.012 at the same test rate (seeds 0.011 and 0.014) and 0.036 when the reversal also keeps more tests. The larger loss arises because the B-trained reference gains from the extra tests, while the A-trained GRU does not use them: it scores the same under both reversals. The realistic direction, a new hospital that tests more selectively than the old one, costs 0.008 (seeds 0.005 and 0.010). Under the moderate source policy the reversal costs 0.025.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_recovery.pdf}
+  \vskip -0.1in
+  \caption{Share of the gap recovered against the number of septic patients from the target hospital (mean of 2 seeds $\times$ 3 draws). Left: imposed reversals; right: the real hospital pair. For full fine-tuning and the whole first layer the better of two learning rates is shown at each $k$.}
+  \label{fig:recovery}
+  \vskip -0.15in
+\end{figure*}
+
+\begin{table}[t]
+  \caption{Strong imposed reversal: share of the mismatch loss (0.036 AUROC) recovered with $k$ septic patients, and the number of re-learned weights.}
+  \label{tab:controls}
+  \vskip 0.05in
+  \centering
+  \small
+  \begin{tabular}{lrccc}
+    \toprule
+    Re-learned & weights & $k{=}50$ & 100 & 200 \\
+    \midrule
+    Testing weights (ours) & 23{,}040 & 0.44 & \textbf{0.68} & \textbf{0.80} \\
+    Random columns (2D) & 23{,}040 & 0.22 & 0.44 & 0.59 \\
+    Indicators $W_m$ only & 11{,}520 & 0.35 & 0.47 & 0.61 \\
+    Value weights $W_v$ & 11{,}520 & 0.00 & 0.11 & 0.06 \\
+    Whole first layer & 37{,}632 & 0.29 & 0.47 & 0.68 \\
+    Full fine-tuning & 87{,}297 & 0.21 & 0.44 & 0.68 \\
+    Output layer & 129 & 0.08 & 0.17 & 0.38 \\
+    \bottomrule
+  \end{tabular}
+  \vskip -0.1in
+\end{table}
+
+\textbf{Re-learning the testing weights recovers the mismatch loss.} Under the strong reversal our method recovers 44\%, 68\% and 80\% of the loss with 50, 100 and 200 septic patients (\cref{fig:recovery}, \cref{tab:controls}). At 100 patients it is ahead of full fine-tuning by 0.009 AUROC [0.005, 0.013] in all 6 pairs, and ahead of the whole first layer by 0.008 [0.002, 0.013], also in all 6 pairs. At 200 patients full fine-tuning catches up (difference 0.004 [$-$0.005, 0.014]). The controls show that the gain comes from reading the testing pattern, not from re-learning few weights. Re-learning only the indicator weights beats re-learning the same number of value weights at every $k$ (by 0.013 to 0.020 AUROC, all intervals above zero), and our method beats an equal number of random first-layer columns at 100 patients by 0.009 [0.004, 0.014]. The moderate reversal leaves a smaller gap (0.025), and there no method is clearly ahead of full fine-tuning.
+
+\begin{table}[t]
+  \caption{Unadapted transfer between the PhysioNet 2019 hospitals (hourly AUROC on test splits, 5 seeds).}
+  \label{tab:real}
+  \vskip 0.05in
+  \centering
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    & \multicolumn{2}{c}{A $\to$ B} & \multicolumn{2}{c}{B $\to$ A} \\
+    Model & source & target & source & target \\
+    \midrule
+    GRU & 0.744 & 0.729 & 0.796 & 0.602 \\
+    No testing inputs & 0.702 & 0.736 & 0.767 & 0.619 \\
+    Trained on target & -- & 0.796 & -- & 0.744 \\
+    \bottomrule
+  \end{tabular}
+  \vskip -0.1in
+\end{table}
+
+\textbf{Between the real hospitals the same method adapts best.} The source GRU loses 0.067 AUROC from A to B and 0.142 from B to A against a GRU trained on the target (\cref{tab:real}). Dropping the testing inputs transfers slightly better but costs 0.03 to 0.04 at the source hospital, as reported for this pair before \citep{singh2021}. With target labels, re-learning the testing weights recovers 61\% of the A $\to$ B gap with 100 septic patients and 79\% with 200, against 29\% and 72\% for full fine-tuning (\cref{fig:recovery}); at 100 patients the difference is 0.022 [0.004, 0.040], in all 6 pairs. The whole first layer recovers 32\% and 67\%, and at 100 patients our method is ahead of it by 0.020 [0.000, 0.039], in 5 of 6 pairs. From B to A our method recovers 27\% and 61\%, against 23\% and 48\% for full fine-tuning and 27\% and 50\% for the whole first layer. At 100 patients these differences are within noise; at 200 our method is ahead of full fine-tuning by 0.018 [0.003, 0.033]. The output layer and the value weights recover at most 29\% in either direction.
+
+This real gap is not pure observation shift. Without any testing inputs, the GRU trained on A still scores 0.031 below the GRU trained on B on B's test set (0.736 against 0.767), so about half of the A $\to$ B gap has nothing to do with testing. Our method recovers more than the other half, so on the real pair the testing weights also absorb other differences between the hospitals. The real pair therefore shows that the method is a practical adapter; the imposed policies show that it corrects observation shift.
+
+\section{Discussion}
+
+Under a reversal driven by signs the model never sees, the testing pattern is worth using exactly because it carries information the values lack, and that is also why unlabelled records from the new hospital cannot correct it: without assumptions that link the hospitals, unlabelled target data cannot identify the right predictor \citep{bendavid2010}. With such assumptions unlabelled adaptation can work \citep{zhou2023}. Our results show that a few labels suffice if they are spent on the weights that read testing. Surgical fine-tuning chooses which layer to re-learn according to the kind of shift \citep{lee2023}. For observation shift the choice goes one step further: within the input layer, re-learning only the testing channels does better with 100 patients than re-learning the whole layer.
+
+\textbf{Limitations.} This pilot uses one architecture, two seeds and three draws per setting, one real hospital pair, and fixed learning rates rather than a tuned grid for each method. The realistic routine $\to$ selective change costs less than 0.01 AUROC under our policy, so the large losses we fix come from reversals. A shift outside testing that we imposed, an offset of one standard deviation on six laboratory values, did not hurt the GRU at all, so we could not show the case where our method should lose to re-learning the value weights. The PhysioNet 2019 label is defined partly from the timing of cultures and antibiotics \citep{reyna2020}, so part of what the testing channels carry may be the label definition itself. Hourly AUROC treats patient-hours as independent.
+
+\bibliography{bibliography}
+\bibliographystyle{ethdl2026}
+
+\end{document}

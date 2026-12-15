@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+data/raw_*/
+results/*/smoke/
+pilot/paper/*.aux
+pilot/paper/*.log
+pilot/paper/*.out
+pilot/paper/*.fls
+pilot/paper/*.fdb_latexmk
+pilot/paper/*.bbl
+pilot/paper/*.blg
+pilot/paper/main.pdf

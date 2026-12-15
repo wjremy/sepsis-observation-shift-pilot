@@ -1,0 +1,1431 @@
+{
+  "data": {
+    "site_counts": {
+      "A": 20336,
+      "B": 20000
+    },
+    "split_counts": {
+      "test": 6051,
+      "train": 28235,
+      "validation": 6050
+    },
+    "split_seed": 16016,
+    "static_variables": [
+      "Age",
+      "Gender",
+      "HospAdmTime"
+    ],
+    "variables": [
+      "HR",
+      "O2Sat",
+      "Temp",
+      "SBP",
+      "MAP",
+      "DBP",
+      "Resp",
+      "EtCO2",
+      "BaseExcess",
+      "HCO3",
+      "FiO2",
+      "pH",
+      "PaCO2",
+      "SaO2",
+      "AST",
+      "BUN",
+      "Alkalinephos",
+      "Calcium",
+      "Chloride",
+      "Creatinine",
+      "Bilirubin_direct",
+      "Glucose",
+      "Lactate",
+      "Magnesium",
+      "Phosphate",
+      "Potassium",
+      "Bilirubin_total",
+      "TroponinI",
+      "Hct",
+      "Hgb",
+      "PTT",
+      "WBC",
+      "Fibrinogen",
+      "Platelets"
+    ]
+  },
+  "experiment": "E26s",
+  "fit_design_counts": {
+    "part1": 42,
+    "part1_gru_B_controls": 24,
+    "part1_source_models": 18,
+    "part2": 336
+  },
+  "model_input": {
+    "gradient_mask_layout": {
+      "ft_testing_columns": "30:90",
+      "ft_values_columns": "0:30",
+      "measurement_mask": "30:60",
+      "static": "91:97",
+      "time": "90:91",
+      "time_since_test_delta": "60:90",
+      "value_locf": "0:30"
+    },
+    "removed_after_policy": [
+      "Temp",
+      "HR",
+      "Resp",
+      "WBC"
+    ],
+    "variables": 30
+  },
+  "part1": {
+    "moderate_flipped": {
+      "kept_lab_share": {
+        "test": 0.7631843347029844,
+        "train": 0.7673244731642574
+      },
+      "means_over_seeds": {
+        "drop": {
+          "AUPRC": 0.02866137675612916,
+          "AUROC": 0.6665131765071552,
+          "log loss": 0.06831575781412001
+        },
+        "information_loss": {
+          "AUPRC": 0.005640491133097593,
+          "AUROC": -0.0032665728805170713,
+          "log_loss": 0.0001769457401971583
+        },
+        "mismatch_loss": {
+          "AUPRC": 0.000926880364676929,
+          "AUROC": 0.024833833718405918,
+          "log_loss": 0.0011667388697092704
+        },
+        "testing_value_at_A": {
+          "AUPRC": 0.015314590440056883,
+          "AUROC": 0.0523298336204967,
+          "log_loss": 0.0023807845136901706
+        }
+      },
+      "n_seeds": 2,
+      "seed_details": [
+        {
+          "drop": {
+            "AUPRC": 0.029509687251076337,
+            "AUROC": 0.6731015567366893,
+            "log loss": 0.06828188584465802
+          },
+          "information_loss": {
+            "AUPRC": 0.0029489130501069716,
+            "AUROC": -0.014341446639685396,
+            "log_loss": -0.00029129999788317373
+          },
+          "mismatch_loss": {
+            "AUPRC": 0.0025953136042349,
+            "AUROC": 0.03675335741539376,
+            "log_loss": 0.0016876234299423865
+          },
+          "seed": 26101,
+          "testing_value_at_A": {
+            "AUPRC": 0.010237356395229588,
+            "AUROC": 0.039235384187635836,
+            "log_loss": 0.001784435535883519
+          }
+        },
+        {
+          "drop": {
+            "AUPRC": 0.02781306626118199,
+            "AUROC": 0.6599247962776212,
+            "log loss": 0.068349629783582
+          },
+          "information_loss": {
+            "AUPRC": 0.008332069216088214,
+            "AUROC": 0.007808300878651253,
+            "log_loss": 0.0006451914782774903
+          },
+          "mismatch_loss": {
+            "AUPRC": -0.0007415528748810421,
+            "AUROC": 0.012914310021418074,
+            "log_loss": 0.0006458543094761543
+          },
+          "seed": 26102,
+          "testing_value_at_A": {
+            "AUPRC": 0.020391824484884177,
+            "AUROC": 0.06542428305335757,
+            "log_loss": 0.0029771334914968223
+          }
+        }
+      ]
+    },
+    "moderate_rate": {
+      "kept_lab_share": {
+        "test": 0.26830840014135354,
+        "train": 0.26654600541699447
+      },
+      "means_over_seeds": {
+        "drop": {
+          "AUPRC": 0.029235172405162838,
+          "AUROC": 0.6783736596345564,
+          "log loss": 0.06787847997238658
+        },
+        "information_loss": {
+          "AUPRC": 0.00327638439631096,
+          "AUROC": 0.013917857654095311,
+          "log_loss": 0.0006257721535433969
+        },
+        "mismatch_loss": {
+          "AUPRC": 0.0016667961670790536,
+          "AUROC": 0.002171447460697584,
+          "log_loss": 0.0006690479510359365
+        },
+        "testing_value_at_A": {
+          "AUPRC": 0.015314590440056883,
+          "AUROC": 0.0523298336204967,
+          "log_loss": 0.0023807845136901706
+        }
+      },
+      "n_seeds": 2,
+      "seed_details": [
+        {
+          "drop": {
+            "AUPRC": 0.03033724147526929,
+            "AUROC": 0.6868182823319792,
+            "log loss": 0.06774774574108552
+          },
+          "information_loss": {
+            "AUPRC": 0.001416105377964938,
+            "AUROC": 0.011327398769052088,
+            "log_loss": 0.0004246425314868435
+          },
+          "mismatch_loss": {
+            "AUPRC": 0.0016351301941745083,
+            "AUROC": 0.0007439947901400901,
+            "log_loss": 0.00035887822200331154
+          },
+          "seed": 26101,
+          "testing_value_at_A": {
+            "AUPRC": 0.010237356395229588,
+            "AUROC": 0.039235384187635836,
+            "log_loss": 0.001784435535883519
+          }
+        },
+        {
+          "drop": {
+            "AUPRC": 0.02813310333505638,
+            "AUROC": 0.6699290369371336,
+            "log loss": 0.06800921420368765
+          },
+          "information_loss": {
+            "AUPRC": 0.005136663414656982,
+            "AUROC": 0.016508316539138534,
+            "log_loss": 0.0008269017755999503
+          },
+          "mismatch_loss": {
+            "AUPRC": 0.001698462139983599,
+            "AUROC": 0.0035989001312550783,
+            "log_loss": 0.0009792176800685615
+          },
+          "seed": 26102,
+          "testing_value_at_A": {
+            "AUPRC": 0.020391824484884177,
+            "AUROC": 0.06542428305335757,
+            "log_loss": 0.0029771334914968223
+          }
+        }
+      ]
+    },
+    "moderate_same": {
+      "kept_lab_share": {
+        "test": 0.5365163284113665,
+        "train": 0.5330815011440548
+      },
+      "means_over_seeds": {
+        "drop": {
+          "AUPRC": 0.029774291728886737,
+          "AUROC": 0.6877421547606544,
+          "log loss": 0.06766088666837777
+        },
+        "information_loss": {
+          "AUPRC": 0.0,
+          "AUROC": 0.0,
+          "log_loss": 0.0
+        },
+        "mismatch_loss": {
+          "AUPRC": 0.0,
+          "AUROC": 0.0,
+          "log_loss": 0.0
+        },
+        "testing_value_at_A": {
+          "AUPRC": 0.015314590440056883,
+          "AUROC": 0.0523298336204967,
+          "log_loss": 0.0023807845136901706
+        }
+      },
+      "n_seeds": 2,
+      "seed_details": [
+        {
+          "drop": {
+            "AUPRC": 0.032432304529522324,
+            "AUROC": 0.6980287748602613,
+            "log loss": 0.06729548676122858
+          },
+          "information_loss": {
+            "AUPRC": 0.0,
+            "AUROC": 0.0,
+            "log_loss": 0.0
+          },
+          "mismatch_loss": {
+            "AUPRC": 0.0,
+            "AUROC": 0.0,
+            "log_loss": 0.0
+          },
+          "seed": 26101,
+          "testing_value_at_A": {
+            "AUPRC": 0.010237356395229588,
+            "AUROC": 0.039235384187635836,
+            "log_loss": 0.001784435535883519
+          }
+        },
+        {
+          "drop": {
+            "AUPRC": 0.02711627892825115,
+            "AUROC": 0.6774555346610474,
+            "log loss": 0.06802628657552696
+          },
+          "information_loss": {
+            "AUPRC": 0.0,
+            "AUROC": 0.0,
+            "log_loss": 0.0
+          },
+          "mismatch_loss": {
+            "AUPRC": 0.0,
+            "AUROC": 0.0,
+            "log_loss": 0.0
+          },
+          "seed": 26102,
+          "testing_value_at_A": {
+            "AUPRC": 0.020391824484884177,
+            "AUROC": 0.06542428305335757,
+            "log_loss": 0.0029771334914968223
+          }
+        }
+      ]
+    },
+    "moderate_uninformative": {
+      "kept_lab_share": {
+        "test": 0.532854301928367,
+        "train": 0.5329501300198783
+      },
+      "means_over_seeds": {
+        "drop": {
+          "AUPRC": 0.030328694087922187,
+          "AUROC": 0.6752980550947403,
+          "log loss": 0.06785994994998115
+        },
+        "information_loss": {
+          "AUPRC": 0.003056049849220855,
+          "AUROC": -0.0024875802074884046,
+          "log_loss": 0.0003422319334031518
+        },
+        "mismatch_loss": {
+          "AUPRC": -0.001099993788754871,
+          "AUROC": 0.0005752967795677466,
+          "log_loss": -0.00029679124236765136
+        },
+        "testing_value_at_A": {
+          "AUPRC": 0.015314590440056883,
+          "AUROC": 0.0523298336204967,
+          "log_loss": 0.0023807845136901706
+        }
+      },
+      "n_seeds": 2,
+      "seed_details": [
+        {
+          "drop": {
+            "AUPRC": 0.03176778979065013,
+            "AUROC": 0.6827141658781681,
+            "log loss": 0.06772710339298778
+          },
+          "information_loss": {
+            "AUPRC": 0.0012694754270595118,
+            "AUROC": -0.0069386435439762195,
+            "log_loss": 0.0002473641109834307
+          },
+          "mismatch_loss": {
+            "AUPRC": 0.0006787817221293735,
+            "AUROC": 0.0027136934858584816,
+            "log_loss": -0.00030657569017189523
+          },
+          "seed": 26101,
+          "testing_value_at_A": {
+            "AUPRC": 0.010237356395229588,
+            "AUROC": 0.039235384187635836,
+            "log_loss": 0.001784435535883519
+          }
+        },
+        {
+          "drop": {
+            "AUPRC": 0.028889598385194244,
+            "AUROC": 0.6678819443113124,
+            "log loss": 0.06799279650697453
+          },
+          "information_loss": {
+            "AUPRC": 0.004842624271382198,
+            "AUROC": 0.0019634831289994104,
+            "log_loss": 0.00043709975582287286
+          },
+          "mismatch_loss": {
+            "AUPRC": -0.0028787692996391154,
+            "AUROC": -0.0015630999267229884,
+            "log_loss": -0.0002870067945634075
+          },
+          "seed": 26102,
+          "testing_value_at_A": {
+            "AUPRC": 0.020391824484884177,
+            "AUROC": 0.06542428305335757,
+            "log_loss": 0.0029771334914968223
+          }
+        }
+      ]
+    },
+    "none_flipped": {
+      "kept_lab_share": {
+        "test": 1.0,
+        "train": 1.0
+      },
+      "means_over_seeds": {
+        "drop": {
+          "AUPRC": 0.0321928088860216,
+          "AUROC": 0.6968537601985917,
+          "log loss": 0.06730256574338142
+        },
+        "information_loss": {
+          "AUPRC": 0.0,
+          "AUROC": 0.0,
+          "log_loss": 0.0
+        },
+        "mismatch_loss": {
+          "AUPRC": 0.0,
+          "AUROC": 0.0,
+          "log_loss": 0.0
+        },
+        "testing_value_at_A": {
+          "AUPRC": 0.012919665284292742,
+          "AUROC": 0.06283350888594441,
+          "log_loss": 0.0026089032555567243
+        }
+      },
+      "n_seeds": 2,
+      "seed_details": [
+        {
+          "drop": {
+            "AUPRC": 0.03302171414953253,
+            "AUROC": 0.7006041475416536,
+            "log loss": 0.06726520952515312
+          },
+          "information_loss": {
+            "AUPRC": 0.0,
+            "AUROC": 0.0,
+            "log_loss": 0.0
+          },
+          "mismatch_loss": {
+            "AUPRC": 0.0,
+            "AUROC": 0.0,
+            "log_loss": 0.0
+          },
+          "seed": 26101,
+          "testing_value_at_A": {
+            "AUPRC": 0.01250121753369602,
+            "AUROC": 0.06605696892343205,
+            "log_loss": 0.0027372405243024783
+          }
+        },
+        {
+          "drop": {
+            "AUPRC": 0.03136390362251067,
+            "AUROC": 0.6931033728555298,
+            "log loss": 0.06733992196160972
+          },
+          "information_loss": {
+            "AUPRC": 0.0,
+            "AUROC": 0.0,
+            "log_loss": 0.0
+          },
+          "mismatch_loss": {
+            "AUPRC": 0.0,
+            "AUROC": 0.0,
+            "log_loss": 0.0
+          },
+          "seed": 26102,
+          "testing_value_at_A": {
+            "AUPRC": 0.013338113034889465,
+            "AUROC": 0.059610048848456776,
+            "log_loss": 0.0024805659868109703
+          }
+        }
+      ]
+    },
+    "none_rate": {
+      "kept_lab_share": {
+        "test": 0.500685980362946,
+        "train": 0.4997762937428309
+      },
+      "means_over_seeds": {
+        "drop": {
+          "AUPRC": 0.03047180017586783,
+          "AUROC": 0.6784229179815559,
+          "log loss": 0.06768492478444003
+        },
+        "information_loss": {
+          "AUPRC": 0.004149269672778032,
+          "AUROC": 0.027163377771871333,
+          "log_loss": 0.0011627994475886042
+        },
+        "mismatch_loss": {
+          "AUPRC": 0.0015091026404308074,
+          "AUROC": 0.009223869059195922,
+          "log_loss": 0.00043329509466237537
+        },
+        "testing_value_at_A": {
+          "AUPRC": 0.012919665284292742,
+          "AUROC": 0.06283350888594441,
+          "log_loss": 0.0026089032555567243
+        }
+      },
+      "n_seeds": 2,
+      "seed_details": [
+        {
+          "drop": {
+            "AUPRC": 0.030787862052224817,
+            "AUROC": 0.6846220792383697,
+            "log loss": 0.06764781068887951
+          },
+          "information_loss": {
+            "AUPRC": 0.005773781254769954,
+            "AUROC": 0.03468054868106529,
+            "log_loss": 0.001544077728605625
+          },
+          "mismatch_loss": {
+            "AUPRC": -0.0005005797093384709,
+            "AUROC": 0.004304209505148648,
+            "log_loss": 0.00011860812880189198
+          },
+          "seed": 26101,
+          "testing_value_at_A": {
+            "AUPRC": 0.01250121753369602,
+            "AUROC": 0.06605696892343205,
+            "log_loss": 0.0027372405243024783
+          }
+        },
+        {
+          "drop": {
+            "AUPRC": 0.030155738299510845,
+            "AUROC": 0.672223756724742,
+            "log loss": 0.06772203888000056
+          },
+          "information_loss": {
+            "AUPRC": 0.0025247580907861097,
+            "AUROC": 0.019646206862677373,
+            "log_loss": 0.0007815211665715832
+          },
+          "mismatch_loss": {
+            "AUPRC": 0.0035187849902000856,
+            "AUROC": 0.014143528613243195,
+            "log_loss": 0.0007479820605228588
+          },
+          "seed": 26102,
+          "testing_value_at_A": {
+            "AUPRC": 0.013338113034889465,
+            "AUROC": 0.059610048848456776,
+            "log_loss": 0.0024805659868109703
+          }
+        }
+      ]
+    },
+    "none_same": {
+      "kept_lab_share": {
+        "test": 1.0,
+        "train": 1.0
+      },
+      "means_over_seeds": {
+        "drop": {
+          "AUPRC": 0.0321928088860216,
+          "AUROC": 0.6968537601985917,
+          "log loss": 0.06730256574338142
+        },
+        "information_loss": {
+          "AUPRC": 0.0,
+          "AUROC": 0.0,
+          "log_loss": 0.0
+        },
+        "mismatch_loss": {
+          "AUPRC": 0.0,
+          "AUROC": 0.0,
+          "log_loss": 0.0
+        },
+        "testing_value_at_A": {
+          "AUPRC": 0.012919665284292742,
+          "AUROC": 0.06283350888594441,
+          "log_loss": 0.0026089032555567243
+        }
+      },
+      "n_seeds": 2,
+      "seed_details": [
+        {
+          "drop": {
+            "AUPRC": 0.03302171414953253,
+            "AUROC": 0.7006041475416536,
+            "log loss": 0.06726520952515312
+          },
+          "information_loss": {
+            "AUPRC": 0.0,
+            "AUROC": 0.0,
+            "log_loss": 0.0
+          },
+          "mismatch_loss": {
+            "AUPRC": 0.0,
+            "AUROC": 0.0,
+            "log_loss": 0.0
+          },
+          "seed": 26101,
+          "testing_value_at_A": {
+            "AUPRC": 0.01250121753369602,
+            "AUROC": 0.06605696892343205,
+            "log_loss": 0.0027372405243024783
+          }
+        },
+        {
+          "drop": {
+            "AUPRC": 0.03136390362251067,
+            "AUROC": 0.6931033728555298,
+            "log loss": 0.06733992196160972
+          },
+          "information_loss": {
+            "AUPRC": 0.0,
+            "AUROC": 0.0,
+            "log_loss": 0.0
+          },
+          "mismatch_loss": {
+            "AUPRC": 0.0,
+            "AUROC": 0.0,
+            "log_loss": 0.0
+          },
+          "seed": 26102,
+          "testing_value_at_A": {
+            "AUPRC": 0.013338113034889465,
+            "AUROC": 0.059610048848456776,
+            "log_loss": 0.0024805659868109703
+          }
+        }
+      ]
+    },
+    "none_uninformative": {
+      "kept_lab_share": {
+        "test": 1.0,
+        "train": 1.0
+      },
+      "means_over_seeds": {
+        "drop": {
+          "AUPRC": 0.0321928088860216,
+          "AUROC": 0.6968537601985917,
+          "log loss": 0.06730256574338142
+        },
+        "information_loss": {
+          "AUPRC": 0.0,
+          "AUROC": 0.0,
+          "log_loss": 0.0
+        },
+        "mismatch_loss": {
+          "AUPRC": 0.0,
+          "AUROC": 0.0,
+          "log_loss": 0.0
+        },
+        "testing_value_at_A": {
+          "AUPRC": 0.012919665284292742,
+          "AUROC": 0.06283350888594441,
+          "log_loss": 0.0026089032555567243
+        }
+      },
+      "n_seeds": 2,
+      "seed_details": [
+        {
+          "drop": {
+            "AUPRC": 0.03302171414953253,
+            "AUROC": 0.7006041475416536,
+            "log loss": 0.06726520952515312
+          },
+          "information_loss": {
+            "AUPRC": 0.0,
+            "AUROC": 0.0,
+            "log_loss": 0.0
+          },
+          "mismatch_loss": {
+            "AUPRC": 0.0,
+            "AUROC": 0.0,
+            "log_loss": 0.0
+          },
+          "seed": 26101,
+          "testing_value_at_A": {
+            "AUPRC": 0.01250121753369602,
+            "AUROC": 0.06605696892343205,
+            "log_loss": 0.0027372405243024783
+          }
+        },
+        {
+          "drop": {
+            "AUPRC": 0.03136390362251067,
+            "AUROC": 0.6931033728555298,
+            "log loss": 0.06733992196160972
+          },
+          "information_loss": {
+            "AUPRC": 0.0,
+            "AUROC": 0.0,
+            "log_loss": 0.0
+          },
+          "mismatch_loss": {
+            "AUPRC": 0.0,
+            "AUROC": 0.0,
+            "log_loss": 0.0
+          },
+          "seed": 26102,
+          "testing_value_at_A": {
+            "AUPRC": 0.013338113034889465,
+            "AUROC": 0.059610048848456776,
+            "log_loss": 0.0024805659868109703
+          }
+        }
+      ]
+    },
+    "strong_flipped": {
+      "kept_lab_share": {
+        "test": 0.6785315862776211,
+        "train": 0.6837844492622198
+      },
+      "means_over_seeds": {
+        "drop": {
+          "AUPRC": 0.030877663433339163,
+          "AUROC": 0.6664675575734941,
+          "log loss": 0.0688007683524346
+        },
+        "information_loss": {
+          "AUPRC": 0.008905866803088039,
+          "AUROC": -0.0015167079930635818,
+          "log_loss": 0.000655985131399181
+        },
+        "mismatch_loss": {
+          "AUPRC": 0.0019460404490232314,
+          "AUROC": 0.03591894587794936,
+          "log_loss": 0.0014592942276959661
+        },
+        "testing_value_at_A": {
+          "AUPRC": 0.011503353273408387,
+          "AUROC": 0.032280676641206096,
+          "log_loss": 0.0018589428371218464
+        }
+      },
+      "n_seeds": 2,
+      "seed_details": [
+        {
+          "drop": {
+            "AUPRC": 0.03149512625691557,
+            "AUROC": 0.6620233927230463,
+            "log loss": 0.06883111692487366
+          },
+          "information_loss": {
+            "AUPRC": 0.008422870491261218,
+            "AUROC": 0.0003978378457085707,
+            "log_loss": 0.0006258444123201368
+          },
+          "mismatch_loss": {
+            "AUPRC": 0.001269835167959879,
+            "AUROC": 0.030004336776364604,
+            "log_loss": 0.0014423109830361547
+          },
+          "seed": 26101,
+          "testing_value_at_A": {
+            "AUPRC": 0.012002149274571133,
+            "AUROC": 0.03614436815283495,
+            "log_loss": 0.001935424793182039
+          }
+        },
+        {
+          "drop": {
+            "AUPRC": 0.030260200609762755,
+            "AUROC": 0.6709117224239418,
+            "log loss": 0.06877041977999553
+          },
+          "information_loss": {
+            "AUPRC": 0.00938886311491486,
+            "AUROC": -0.0034312538318357344,
+            "log_loss": 0.0006861258504782253
+          },
+          "mismatch_loss": {
+            "AUPRC": 0.0026222457300865837,
+            "AUROC": 0.041833554979534116,
+            "log_loss": 0.0014762774723557776
+          },
+          "seed": 26102,
+          "testing_value_at_A": {
+            "AUPRC": 0.01100455727224564,
+            "AUROC": 0.028416985129577244,
+            "log_loss": 0.0017824608810616538
+          }
+        }
+      ]
+    },
+    "strong_rate": {
+      "kept_lab_share": {
+        "test": 0.18513847795508562,
+        "train": 0.18268093181913725
+      },
+      "means_over_seeds": {
+        "drop": {
+          "AUPRC": 0.03398076666592723,
+          "AUROC": 0.6931740238234965,
+          "log loss": 0.06741622973573061
+        },
+        "information_loss": {
+          "AUPRC": 0.0014539943184486911,
+          "AUROC": 0.009010051023327748,
+          "log_loss": 0.00038230465990497786
+        },
+        "mismatch_loss": {
+          "AUPRC": 0.0021835384033954096,
+          "AUROC": 0.00414739444474832,
+          "log_loss": 0.00022890830424244363
+        },
+        "testing_value_at_A": {
+          "AUPRC": 0.011503353273408387,
+          "AUROC": 0.032280676641206096,
+          "log_loss": 0.0018589428371218464
+        }
+      },
+      "n_seeds": 2,
+      "seed_details": [
+        {
+          "drop": {
+            "AUPRC": 0.031867315394359975,
+            "AUROC": 0.6891261477390795,
+            "log loss": 0.06766509033762981
+          },
+          "information_loss": {
+            "AUPRC": 0.0013918180663642366,
+            "AUROC": 0.007424260774943292,
+            "log_loss": 0.0002569530826767724
+          },
+          "mismatch_loss": {
+            "AUPRC": 0.0030405096729871905,
+            "AUROC": 0.006521018746121432,
+            "log_loss": 0.00028135816763918964
+          },
+          "seed": 26101,
+          "testing_value_at_A": {
+            "AUPRC": 0.012002149274571133,
+            "AUROC": 0.03614436815283495,
+            "log_loss": 0.001935424793182039
+          }
+        },
+        {
+          "drop": {
+            "AUPRC": 0.03609421793749449,
+            "AUROC": 0.6972218999079135,
+            "log loss": 0.06716736913383141
+          },
+          "information_loss": {
+            "AUPRC": 0.0015161705705331457,
+            "AUROC": 0.010595841271712203,
+            "log_loss": 0.0005076562371331833
+          },
+          "mismatch_loss": {
+            "AUPRC": 0.0013265671338036286,
+            "AUROC": 0.0017737701433752084,
+            "log_loss": 0.00017645844084569762
+          },
+          "seed": 26102,
+          "testing_value_at_A": {
+            "AUPRC": 0.01100455727224564,
+            "AUROC": 0.028416985129577244,
+            "log_loss": 0.0017824608810616538
+          }
+        }
+      ]
+    },
+    "strong_same": {
+      "kept_lab_share": {
+        "test": 0.3716212002577623,
+        "train": 0.36628521496820066
+      },
+      "means_over_seeds": {
+        "drop": {
+          "AUPRC": 0.0340781868725874,
+          "AUROC": 0.6987571071613932,
+          "log loss": 0.06737028127482064
+        },
+        "information_loss": {
+          "AUPRC": 0.0,
+          "AUROC": 0.0,
+          "log_loss": 0.0
+        },
+        "mismatch_loss": {
+          "AUPRC": 0.0,
+          "AUROC": 0.0,
+          "log_loss": 0.0
+        },
+        "testing_value_at_A": {
+          "AUPRC": 0.011503353273408387,
+          "AUROC": 0.032280676641206096,
+          "log_loss": 0.0018589428371218464
+        }
+      },
+      "n_seeds": 2,
+      "seed_details": [
+        {
+          "drop": {
+            "AUPRC": 0.03258970456662941,
+            "AUROC": 0.6933412666846699,
+            "log loss": 0.0676687540607074
+          },
+          "information_loss": {
+            "AUPRC": 0.0,
+            "AUROC": 0.0,
+            "log_loss": 0.0
+          },
+          "mismatch_loss": {
+            "AUPRC": 0.0,
+            "AUROC": 0.0,
+            "log_loss": 0.0
+          },
+          "seed": 26101,
+          "testing_value_at_A": {
+            "AUPRC": 0.012002149274571133,
+            "AUROC": 0.03614436815283495,
+            "log_loss": 0.001935424793182039
+          }
+        },
+        {
+          "drop": {
+            "AUPRC": 0.035566669178545396,
+            "AUROC": 0.7041729476381166,
+            "log loss": 0.0670718084889339
+          },
+          "information_loss": {
+            "AUPRC": 0.0,
+            "AUROC": 0.0,
+            "log_loss": 0.0
+          },
+          "mismatch_loss": {
+            "AUPRC": 0.0,
+            "AUROC": 0.0,
+            "log_loss": 0.0
+          },
+          "seed": 26102,
+          "testing_value_at_A": {
+            "AUPRC": 0.01100455727224564,
+            "AUROC": 0.028416985129577244,
+            "log_loss": 0.0017824608810616538
+          }
+        }
+      ]
+    },
+    "strong_uninformative": {
+      "kept_lab_share": {
+        "test": 0.36648674117753033,
+        "train": 0.366316744038003
+      },
+      "means_over_seeds": {
+        "drop": {
+          "AUPRC": 0.02985745187130788,
+          "AUROC": 0.6790489340319246,
+          "log loss": 0.068210707256214
+        },
+        "information_loss": {
+          "AUPRC": 0.0076853704834483096,
+          "AUROC": 0.010365243207495767,
+          "log_loss": 0.0009538235829418054
+        },
+        "mismatch_loss": {
+          "AUPRC": -0.0023857567362653258,
+          "AUROC": 0.0032477086778707753,
+          "log_loss": -0.00027839340517197414
+        },
+        "testing_value_at_A": {
+          "AUPRC": 0.011503353273408387,
+          "AUROC": 0.032280676641206096,
+          "log_loss": 0.0018589428371218464
+        }
+      },
+      "n_seeds": 2,
+      "seed_details": [
+        {
+          "drop": {
+            "AUPRC": 0.02903517185217671,
+            "AUROC": 0.6771262397414778,
+            "log loss": 0.06833230301966259
+          },
+          "information_loss": {
+            "AUPRC": 0.00784997200010129,
+            "AUROC": 0.005070575100018737,
+            "log_loss": 0.000692319266246133
+          },
+          "mismatch_loss": {
+            "AUPRC": -0.002045654657469108,
+            "AUROC": 0.007015931994995617,
+            "log_loss": -4.4151091059263514e-05
+          },
+          "seed": 26101,
+          "testing_value_at_A": {
+            "AUPRC": 0.012002149274571133,
+            "AUROC": 0.03614436815283495,
+            "log_loss": 0.001935424793182039
+          }
+        },
+        {
+          "drop": {
+            "AUPRC": 0.030679731890439047,
+            "AUROC": 0.6809716283223713,
+            "log loss": 0.0680891114927654
+          },
+          "information_loss": {
+            "AUPRC": 0.007520768966795328,
+            "AUROC": 0.015659911314972796,
+            "log_loss": 0.0012153278996374778
+          },
+          "mismatch_loss": {
+            "AUPRC": -0.0027258588150615437,
+            "AUROC": -0.000520514639254066,
+            "log_loss": -0.0005126357192846848
+          },
+          "seed": 26102,
+          "testing_value_at_A": {
+            "AUPRC": 0.01100455727224564,
+            "AUROC": 0.028416985129577244,
+            "log_loss": 0.0017824608810616538
+          }
+        }
+      ]
+    }
+  },
+  "part2": {
+    "moderate_flipped": {
+      "100": {
+        "ft_full_k": {
+          "mean_metrics": {
+            "AUPRC": 0.038923496627144435,
+            "AUROC": 0.7212567549767427,
+            "log loss": 0.06639246032506387
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.12203489319867683
+        },
+        "ft_full_lr1_k": {
+          "mean_metrics": {
+            "AUPRC": 0.039397365785357456,
+            "AUROC": 0.7261549550550751,
+            "log loss": 0.06624701656250219
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.4208569678850524
+        },
+        "ft_out_k": {
+          "mean_metrics": {
+            "AUPRC": 0.03850112004649585,
+            "AUROC": 0.7193951319207187,
+            "log loss": 0.06649055844729433
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.06321421869448154
+        },
+        "ft_testing_k": {
+          "mean_metrics": {
+            "AUPRC": 0.040290981104817984,
+            "AUROC": 0.7280903854957254,
+            "log loss": 0.06600814649111288
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.49259568650843805
+        },
+        "ft_values_k": {
+          "mean_metrics": {
+            "AUPRC": 0.038677281791120836,
+            "AUROC": 0.7228040551120009,
+            "log loss": 0.0665265163114619
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.20713436028494656
+        }
+      },
+      "200": {
+        "ft_full_k": {
+          "mean_metrics": {
+            "AUPRC": 0.03936166486295378,
+            "AUROC": 0.7287623623243759,
+            "log loss": 0.06644560293866672
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.49821156807785244
+        },
+        "ft_full_lr1_k": {
+          "mean_metrics": {
+            "AUPRC": 0.038472135958550334,
+            "AUROC": 0.733095276255422,
+            "log loss": 0.0663061407372796
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.7425795761673261
+        },
+        "ft_out_k": {
+          "mean_metrics": {
+            "AUPRC": 0.03842960209252314,
+            "AUROC": 0.7216576572336327,
+            "log loss": 0.06647314477470036
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.18472353750797066
+        },
+        "ft_testing_k": {
+          "mean_metrics": {
+            "AUPRC": 0.039628444325316176,
+            "AUROC": 0.7309274674381423,
+            "log loss": 0.0660679054999491
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.6661911902847549
+        },
+        "ft_values_k": {
+          "mean_metrics": {
+            "AUPRC": 0.0380454791024619,
+            "AUROC": 0.7226506697899726,
+            "log loss": 0.06650016177218471
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.17449070993915286
+        }
+      },
+      "25": {
+        "ft_full_k": {
+          "mean_metrics": {
+            "AUPRC": 0.03845653225956973,
+            "AUROC": 0.7192412673232931,
+            "log loss": 0.0665108877795252
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.04107113407277911
+        },
+        "ft_full_lr1_k": {
+          "mean_metrics": {
+            "AUPRC": 0.038152629731128845,
+            "AUROC": 0.7188329331539034,
+            "log loss": 0.0666888148047524
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.055281068800370786
+        },
+        "ft_out_k": {
+          "mean_metrics": {
+            "AUPRC": 0.03835300913511202,
+            "AUROC": 0.719004925525192,
+            "log loss": 0.06649876063369563
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.02164834324018447
+        },
+        "ft_testing_k": {
+          "mean_metrics": {
+            "AUPRC": 0.03885238787636163,
+            "AUROC": 0.720001812192247,
+            "log loss": 0.06646393259984434
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.12937186041288803
+        },
+        "ft_values_k": {
+          "mean_metrics": {
+            "AUPRC": 0.03837935114527419,
+            "AUROC": 0.7191264316548956,
+            "log loss": 0.06658259759662714
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.01007943822399126
+        }
+      },
+      "50": {
+        "ft_full_k": {
+          "mean_metrics": {
+            "AUPRC": 0.03780623404531753,
+            "AUROC": 0.7158652031762589,
+            "log loss": 0.06695168833045086
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": -0.17705443763685857
+        },
+        "ft_full_lr1_k": {
+          "mean_metrics": {
+            "AUPRC": 0.03623068223432773,
+            "AUROC": 0.7127253571267947,
+            "log loss": 0.0671775853944636
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": -0.299475498100914
+        },
+        "ft_out_k": {
+          "mean_metrics": {
+            "AUPRC": 0.03823386277026564,
+            "AUROC": 0.71790503340037,
+            "log loss": 0.06672467685318442
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": -0.008043063416437108
+        },
+        "ft_testing_k": {
+          "mean_metrics": {
+            "AUPRC": 0.037864410070164674,
+            "AUROC": 0.719851886635483,
+            "log loss": 0.06673938880525913
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.09559579926001943
+        },
+        "ft_values_k": {
+          "mean_metrics": {
+            "AUPRC": 0.037358840328415834,
+            "AUROC": 0.7175812867832447,
+            "log loss": 0.06675088911323795
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": -0.11062407085324523
+        }
+      }
+    },
+    "strong_flipped": {
+      "100": {
+        "ft_full_k": {
+          "mean_metrics": {
+            "AUPRC": 0.036209112080378754,
+            "AUROC": 0.7103666533678844,
+            "log loss": 0.06674127749541342
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.39881566971430354
+        },
+        "ft_full_lr1_k": {
+          "mean_metrics": {
+            "AUPRC": 0.035731536027807174,
+            "AUROC": 0.7122797000434792,
+            "log loss": 0.06676452659342864
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.44437441714977677
+        },
+        "ft_out_k": {
+          "mean_metrics": {
+            "AUPRC": 0.0351973839923276,
+            "AUROC": 0.702656752540304,
+            "log loss": 0.06696531472603802
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.16508806625616687
+        },
+        "ft_testing_k": {
+          "mean_metrics": {
+            "AUPRC": 0.0377060621540344,
+            "AUROC": 0.7211298062803183,
+            "log loss": 0.06636337210131064
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.6864874815537672
+        },
+        "ft_values_k": {
+          "mean_metrics": {
+            "AUPRC": 0.03429261979160907,
+            "AUROC": 0.7007034558420583,
+            "log loss": 0.06744273186173468
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.12829517411326233
+        }
+      },
+      "200": {
+        "ft_full_k": {
+          "mean_metrics": {
+            "AUPRC": 0.03640874064119835,
+            "AUROC": 0.7209144367266913,
+            "log loss": 0.06663001733184865
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.7008985951986427
+        },
+        "ft_full_lr1_k": {
+          "mean_metrics": {
+            "AUPRC": 0.034865330282303514,
+            "AUROC": 0.7156219986934124,
+            "log loss": 0.06706615625801637
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.5507509406221424
+        },
+        "ft_out_k": {
+          "mean_metrics": {
+            "AUPRC": 0.03568168295715598,
+            "AUROC": 0.7104746095416097,
+            "log loss": 0.06674520997145449
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.3847224025500817
+        },
+        "ft_testing_k": {
+          "mean_metrics": {
+            "AUPRC": 0.0382264615822926,
+            "AUROC": 0.7252097720019464,
+            "log loss": 0.06629239699909524
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.8086469296325086
+        },
+        "ft_values_k": {
+          "mean_metrics": {
+            "AUPRC": 0.032949574094836426,
+            "AUROC": 0.6987411998377243,
+            "log loss": 0.06758677021526503
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.06443117471762859
+        }
+      },
+      "25": {
+        "ft_full_k": {
+          "mean_metrics": {
+            "AUPRC": 0.03427273752248387,
+            "AUROC": 0.6994200521831253,
+            "log loss": 0.06731610490163956
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.08322265156199411
+        },
+        "ft_full_lr1_k": {
+          "mean_metrics": {
+            "AUPRC": 0.03305774540785314,
+            "AUROC": 0.6999349026469277,
+            "log loss": 0.06754153954387483
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.08372034415948797
+        },
+        "ft_out_k": {
+          "mean_metrics": {
+            "AUPRC": 0.03436181993584932,
+            "AUROC": 0.6985590121815982,
+            "log loss": 0.0672340546250473
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.055880285202253153
+        },
+        "ft_testing_k": {
+          "mean_metrics": {
+            "AUPRC": 0.03454482243809743,
+            "AUROC": 0.702757486604816,
+            "log loss": 0.06713209933758481
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.16702704367305551
+        },
+        "ft_values_k": {
+          "mean_metrics": {
+            "AUPRC": 0.034757664619273196,
+            "AUROC": 0.6995540670798989,
+            "log loss": 0.06748123704214269
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.09138317219752694
+        }
+      },
+      "50": {
+        "ft_full_k": {
+          "mean_metrics": {
+            "AUPRC": 0.035173312682635946,
+            "AUROC": 0.7040873254412662,
+            "log loss": 0.06715734658357833
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.20912280411498552
+        },
+        "ft_full_lr1_k": {
+          "mean_metrics": {
+            "AUPRC": 0.03422758589026471,
+            "AUROC": 0.702374257997122,
+            "log loss": 0.06774032225787939
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.17300964958157347
+        },
+        "ft_out_k": {
+          "mean_metrics": {
+            "AUPRC": 0.0348511904874255,
+            "AUROC": 0.6993204147417851,
+            "log loss": 0.0672348916174279
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.07200614134832271
+        },
+        "ft_testing_k": {
+          "mean_metrics": {
+            "AUPRC": 0.03751941055866512,
+            "AUROC": 0.7122670333144243,
+            "log loss": 0.06708118409403514
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.42801589272830887
+        },
+        "ft_values_k": {
+          "mean_metrics": {
+            "AUPRC": 0.032628801869858524,
+            "AUROC": 0.6965309276052025,
+            "log loss": 0.06799799910406117
+          },
+          "n_recovery_values": 6,
+          "n_runs": 6,
+          "share_mismatch_recovered_mean": 0.0017658664634721498
+        }
+      }
+    }
+  },
+  "part_requested": "all",
+  "run_rows": 720,
+  "smoke": false
+}
